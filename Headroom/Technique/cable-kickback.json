@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push your leg back"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze your glute"
+  },
+  {
+   "at": 1.3,
+   "text": "Return slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Foot under your hip"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley low and put the cuff around your ankle."
+  },
+  {
+   "title": "Stance",
+   "text": "Face the machine, hold on and lean forward from your hips."
+  },
+  {
+   "title": "Push",
+   "text": "Push your leg straight back with a small knee bend."
+  },
+  {
+   "title": "End",
+   "text": "Stop before your lower back arches and squeeze your glute."
+  },
+  {
+   "title": "Return",
+   "text": "Bring your leg forward slowly."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Arching your lower back",
+   "text": "Go less far and tighten your belly."
+  },
+  {
+   "title": "Swinging your leg",
+   "text": "Go lighter and slower."
+  },
+  {
+   "title": "Turning your hips",
+   "text": "Keep them facing the machine."
+  },
+  {
+   "title": "Bending the knee a lot",
+   "text": "Keep the same small bend."
+  },
+  {
+   "title": "Not feeling your glute",
+   "text": "Lean a bit further forward."
+  }
+ ],
+ "note": "Do all reps on one leg, then switch.",
+ "sources": [
+  {
+   "title": "Cable kickback, PureGym",
+   "url": "https://www.puregym.com/exercises/glutes/glute-kickbacks/cable-kickbacks/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

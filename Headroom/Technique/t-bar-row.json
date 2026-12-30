@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull to your lower chest"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades together"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Stand over the bar and hold the handle with both hands."
+  },
+  {
+   "title": "Hinge",
+   "text": "Bend your knees a little and lean well forward with a flat back."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull the handle toward your lower chest or belly."
+  },
+  {
+   "title": "Top",
+   "text": "Squeeze your shoulder blades together for a moment."
+  },
+  {
+   "title": "Lower",
+   "text": "Let your arms get long without moving your back."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Rounding your back",
+   "text": "Lift your chest and tighten your belly."
+  },
+  {
+   "title": "Standing up with each rep",
+   "text": "Keep the same lean. Go lighter if you can't."
+  },
+  {
+   "title": "Jerking with your legs",
+   "text": "Only your arms and shoulder blades move."
+  },
+  {
+   "title": "Big plates that cut the rep short",
+   "text": "Use smaller plates so you can pull higher."
+  },
+  {
+   "title": "Short reps",
+   "text": "Lower until your arms are long."
+  }
+ ],
+ "sources": [
+  {
+   "title": "T-bar row guide, Garage Gym Reviews",
+   "url": "https://garagegymreviews.com/t-bar-row"
+  },
+  {
+   "title": "Rowing guide, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/rowing/"
+  },
+  {
+   "title": "Row mistakes, Cathe",
+   "url": "https://cathe.com/6-mistakes-youre-making-with-barbell-dumbbell-rows/amp"
+  }
+ ]
+}

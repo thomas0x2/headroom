@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley low and hold the bar at shoulder width, palms up."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand tall, a small step away from the machine."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them next to your ribs."
+  },
+  {
+   "title": "Curl",
+   "text": "Bend your elbows and bring the bar up."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your arms are straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Leaning back",
+   "text": "Go lighter and stand still."
+  },
+  {
+   "title": "Elbows moving forward or out",
+   "text": "Keep them by your sides."
+  },
+  {
+   "title": "Stopping before your arms are straight",
+   "text": "Finish the way down."
+  },
+  {
+   "title": "Letting the cable pull you down",
+   "text": "Take about two seconds."
+  },
+  {
+   "title": "Wrists curling in",
+   "text": "Keep them straight."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Cable curl guide, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/how-to-do-the-cable-curl"
+  },
+  {
+   "title": "Curl range of motion and biceps growth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960616"
+  }
+ ]
+}

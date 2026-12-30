@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Straighten your arms"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms straight"
+  },
+  {
+   "at": 1.3,
+   "text": "Bend slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Deep stretch behind your head"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Hold one dumbbell with both hands under the top plate and lift it over your head."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand or sit tall and tighten your belly."
+  },
+  {
+   "title": "Elbows",
+   "text": "Point them forward and up, close to your head."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your elbows and let the dumbbell go down behind your head."
+  },
+  {
+   "title": "Extend",
+   "text": "Straighten your arms without moving your upper arms."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows drifting wide",
+   "text": "Bring them back in. A little is fine."
+  },
+  {
+   "title": "Arching your lower back",
+   "text": "Squeeze your glutes or sit against a pad."
+  },
+  {
+   "title": "Cutting the stretch short",
+   "text": "Go as deep as feels good."
+  },
+  {
+   "title": "Upper arms moving",
+   "text": "Only your forearms move."
+  },
+  {
+   "title": "Too heavy to get into place",
+   "text": "Lift it from your shoulder, or use the cable version."
+  }
+ ],
+ "note": "Check that the plates of the dumbbell are tight.",
+ "sources": [
+  {
+   "title": "Overhead extension guide, Garage Gym Reviews",
+   "url": "https://www.garagegymreviews.com/overhead-triceps-extension"
+  },
+  {
+   "title": "Arm position and triceps growth, Sci-Sport",
+   "url": "https://sci-sport.com/en/triceps-hypertrophy-impact-of-arm-position/"
+  }
+ ]
+}

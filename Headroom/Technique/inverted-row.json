@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull your chest to the bar"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades together"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set a bar at about hip height and lie under it. Hold it a bit wider than your shoulders."
+  },
+  {
+   "title": "Body",
+   "text": "Make a straight line from heels to head. Squeeze your glutes."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull your chest to the bar and drive your elbows back."
+  },
+  {
+   "title": "Top",
+   "text": "Squeeze your shoulder blades together."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your arms are straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips dropping",
+   "text": "Squeeze your glutes and belly."
+  },
+  {
+   "title": "Pulling to your neck",
+   "text": "Bring the bar to your chest."
+  },
+  {
+   "title": "Short reps",
+   "text": "Touch the bar, then straighten your arms."
+  },
+  {
+   "title": "Rushing",
+   "text": "Pause for a moment at the top."
+  },
+  {
+   "title": "Too hard or too easy",
+   "text": "A higher bar makes it easier. A lower bar or feet on a bench makes it harder."
+  }
+ ],
+ "note": "In one study this row worked the back a lot with very little load on the spine.",
+ "sources": [
+  {
+   "title": "Inverted row guide, BarBend",
+   "url": "https://barbend.com/inverted-row-guide/"
+  },
+  {
+   "title": "Three rows compared: back activity and spine load",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+  }
+ ]
+}

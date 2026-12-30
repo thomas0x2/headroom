@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Roll out slowly"
+  },
+  {
+   "at": 2.0,
+   "text": "Belly tight, back flat"
+  },
+  {
+   "at": 2.2,
+   "text": "Pull back"
+  },
+  {
+   "at": 3.2,
+   "text": "Shoulders over your hands"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Kneel on a mat and hold the wheel under your shoulders."
+  },
+  {
+   "title": "Brace",
+   "text": "Tighten your belly and glutes and tuck your hips a little."
+  },
+  {
+   "title": "Roll out",
+   "text": "Roll forward slowly with straight arms and let your hips move with you."
+  },
+  {
+   "title": "End",
+   "text": "Stop just before your lower back starts to sag."
+  },
+  {
+   "title": "Return",
+   "text": "Pull the wheel back with your belly."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Lower back sagging",
+   "text": "You went too far. Shorten the roll."
+  },
+  {
+   "title": "Hips staying behind",
+   "text": "Move hips and shoulders together."
+  },
+  {
+   "title": "Bending your arms",
+   "text": "Keep them straight."
+  },
+  {
+   "title": "Rushing back",
+   "text": "Keep the same speed both ways."
+  },
+  {
+   "title": "Too hard",
+   "text": "Roll toward a wall so it stops you, and move back a little each week."
+  }
+ ],
+ "note": "A similar roll-out beat the crunch for belly muscle activity in one study.",
+ "sources": [
+  {
+   "title": "Ab wheel rollout, PureGym",
+   "url": "https://www.puregym.com/exercises/abs/ab-wheel-rollouts/"
+  },
+  {
+   "title": "Ab exercises compared",
+   "url": "https://www.stmarys.ac.uk/document-library/pdfs/emg-of-trunk-exercises-and-implications.pdf"
+  }
+ ]
+}

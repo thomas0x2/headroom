@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Open your arms wide"
+  },
+  {
+   "at": 2.0,
+   "text": "Stretch your chest"
+  },
+  {
+   "at": 2.2,
+   "text": "Bring them back up"
+  },
+  {
+   "at": 3.2,
+   "text": "Hands over your chest"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie on a bench with the dumbbells over your chest, palms facing each other."
+  },
+  {
+   "title": "Elbows",
+   "text": "Bend them slightly and keep that bend."
+  },
+  {
+   "title": "Open",
+   "text": "Lower your arms out to the sides in a wide arc."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop when your hands are about level with your chest."
+  },
+  {
+   "title": "Close",
+   "text": "Bring your arms back up the same way, as if you hug a big tree."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Too much weight",
+   "text": "Flyes need far less than a press. Start light."
+  },
+  {
+   "title": "Bending your elbows more on the way down",
+   "text": "Then it becomes a press."
+  },
+  {
+   "title": "Going too deep",
+   "text": "Stop at chest level."
+  },
+  {
+   "title": "Dropping fast",
+   "text": "Take at least two seconds."
+  },
+  {
+   "title": "Shoulders rolling forward",
+   "text": "Keep your shoulder blades on the bench."
+  }
+ ],
+ "note": "If your shoulders don't like this one, use the cable fly or the pec deck.",
+ "sources": [
+  {
+   "title": "Flyes and bench press compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7675616"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

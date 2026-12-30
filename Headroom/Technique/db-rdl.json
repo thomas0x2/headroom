@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push your hips back"
+  },
+  {
+   "at": 2.0,
+   "text": "Stretch your hamstrings"
+  },
+  {
+   "at": 2.2,
+   "text": "Hips forward"
+  },
+  {
+   "at": 3.2,
+   "text": "Stand tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Start",
+   "text": "Stand tall with a dumbbell in each hand in front of your thighs."
+  },
+  {
+   "title": "Knees",
+   "text": "Bend them a little and keep almost the same bend."
+  },
+  {
+   "title": "Lower",
+   "text": "Push your hips straight back and let the dumbbells go down close to your legs."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop when your hamstrings are fully stretched."
+  },
+  {
+   "title": "Up",
+   "text": "Bring your hips forward until you stand tall."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Squatting instead of hinging",
+   "text": "Move your hips back, not down."
+  },
+  {
+   "title": "Rounding your back",
+   "text": "Stop when your hips stop moving back."
+  },
+  {
+   "title": "Dumbbells drifting forward",
+   "text": "Keep them close to your legs."
+  },
+  {
+   "title": "Leaning back at the top",
+   "text": "Just stand tall."
+  },
+  {
+   "title": "Looking up",
+   "text": "Keep your neck in line with your back."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Conventional and Romanian deadlift compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323186"
+  },
+  {
+   "title": "Romanian deadlift mistakes, That Fit Friend",
+   "url": "https://thatfitfriend.com/romanian-deadlift-mistakes-fixes/"
+  }
+ ]
+}

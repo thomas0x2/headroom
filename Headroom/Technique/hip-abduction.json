@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push your knees apart"
+  },
+  {
+   "at": 1.0,
+   "text": "Hold for a moment"
+  },
+  {
+   "at": 1.3,
+   "text": "Return slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Knees together"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Sit with your back on the pad and the leg pads on the outside of your knees."
+  },
+  {
+   "title": "Hold",
+   "text": "Hold the handles and tighten your belly."
+  },
+  {
+   "title": "Open",
+   "text": "Push your knees apart as far as you can."
+  },
+  {
+   "title": "Hold the end",
+   "text": "Pause for a moment."
+  },
+  {
+   "title": "Return",
+   "text": "Let your knees come back slowly, without letting the weight touch down."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Rocking your body",
+   "text": "Go lighter and sit still."
+  },
+  {
+   "title": "Letting the weight snap back",
+   "text": "The way back should be slower than the way out."
+  },
+  {
+   "title": "Pushing with your feet",
+   "text": "Move your knees, not your feet."
+  },
+  {
+   "title": "Tiny reps",
+   "text": "Take weight off and open wider."
+  },
+  {
+   "title": "Lifting your hips",
+   "text": "Stay on the seat."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hip abduction machine guide, Biology Insights",
+   "url": "https://biologyinsights.com/how-to-use-the-hip-abduction-machine-properly/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

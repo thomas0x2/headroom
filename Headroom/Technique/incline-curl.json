@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms straight, stretch"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set a bench to about 50° and sit back with a dumbbell in each hand."
+  },
+  {
+   "title": "Start",
+   "text": "Let your arms hang straight down, behind your body."
+  },
+  {
+   "title": "Curl",
+   "text": "Bend your elbows with your palms facing up. Keep your upper arms still."
+  },
+  {
+   "title": "Top",
+   "text": "Stop at shoulder height."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your arms are straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows moving forward",
+   "text": "Keep them pointing at the floor."
+  },
+  {
+   "title": "Skipping the bottom",
+   "text": "The stretch there is the point of this curl."
+  },
+  {
+   "title": "Too heavy",
+   "text": "Use less than for a standing curl."
+  },
+  {
+   "title": "Lifting your head and shoulders",
+   "text": "Stay back on the bench."
+  },
+  {
+   "title": "Dropping the weight",
+   "text": "Take about two seconds on the way down. If you can't slow it, go lighter."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Incline curl guide, PowerliftingTechnique",
+   "url": "https://powerliftingtechnique.com/incline-dumbbell-curls/"
+  },
+  {
+   "title": "Curl range of motion and biceps growth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960616"
+  }
+ ]
+}

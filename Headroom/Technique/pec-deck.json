@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Bring your hands together"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze your chest"
+  },
+  {
+   "at": 1.3,
+   "text": "Open slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Feel the stretch"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so the handles are at chest height."
+  },
+  {
+   "title": "Start point",
+   "text": "Set the arms of the machine in line with your shoulders, not behind them."
+  },
+  {
+   "title": "Shoulders",
+   "text": "Keep your back on the pad and your shoulder blades back."
+  },
+  {
+   "title": "Close",
+   "text": "Bring the handles together in front of your chest with slightly bent elbows."
+  },
+  {
+   "title": "Open",
+   "text": "Go back slowly until your chest is stretched."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Handles set too far back",
+   "text": "That strains the shoulder. Move them forward."
+  },
+  {
+   "title": "Leaning forward",
+   "text": "Keep your back on the pad."
+  },
+  {
+   "title": "Pushing with bent arms",
+   "text": "Keep the same small elbow bend."
+  },
+  {
+   "title": "Letting the weight pull you open",
+   "text": "Control the way back."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulders down."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Machine fly, PureGym",
+   "url": "https://puregym.com/exercises/chest/chest-fly/machine-fly"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

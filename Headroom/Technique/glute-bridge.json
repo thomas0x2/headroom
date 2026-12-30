@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Drive your hips up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze your glutes"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hips just above the floor"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie on your back with your knees bent and feet flat, hip-width apart."
+  },
+  {
+   "title": "Feet",
+   "text": "Place them so your shins are upright at the top."
+  },
+  {
+   "title": "Drive",
+   "text": "Push through your heels and lift your hips."
+  },
+  {
+   "title": "Top",
+   "text": "Make a line from shoulders to knees and squeeze for a second."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly without resting on the floor."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Arching your lower back",
+   "text": "Keep your ribs down and tuck your hips a little."
+  },
+  {
+   "title": "Feet too far away",
+   "text": "You feel it in your hamstrings. Move them closer."
+  },
+  {
+   "title": "Knees falling inward",
+   "text": "Keep them over your feet."
+  },
+  {
+   "title": "Rushing",
+   "text": "Hold the top for a second."
+  },
+  {
+   "title": "Too easy",
+   "text": "Put a weight on your hips or use one leg."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Glute bridge, PureGym",
+   "url": "https://www.puregym.com/exercises/glutes/glute-bridge/"
+  },
+  {
+   "title": "10 steps to the hip thrust, Bret Contreras",
+   "url": "https://bretcontreras.com/10-steps-to-the-perfect-hip-thrust"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower to your lower chest"
+  },
+  {
+   "at": 2.0,
+   "text": "Touch lightly"
+  },
+  {
+   "at": 2.2,
+   "text": "Press up"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie with your eyes under the bar, feet flat and shoulder blades squeezed."
+  },
+  {
+   "title": "Grip",
+   "text": "Hold the bar at about shoulder width."
+  },
+  {
+   "title": "Lower",
+   "text": "Bring the bar to your lower chest, a little lower than on a normal bench press."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them about 30° from your body, wrists right above your elbows."
+  },
+  {
+   "title": "Press",
+   "text": "Press up until your arms are straight over your shoulders."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hands too close",
+   "text": "Hands almost touching hurts wrists and shoulders. Shoulder width is enough."
+  },
+  {
+   "title": "Elbows flaring out",
+   "text": "Bring them closer to your body."
+  },
+  {
+   "title": "Touching too high",
+   "text": "Aim a bit lower than on your normal bench press."
+  },
+  {
+   "title": "Bouncing",
+   "text": "Touch lightly, then press."
+  },
+  {
+   "title": "Stopping before your arms are straight",
+   "text": "The top half is where your triceps work."
+  }
+ ],
+ "note": "Training alone? Set the safety bars just below chest height.",
+ "sources": [
+  {
+   "title": "Close-grip bench mistakes, BarBend",
+   "url": "https://barbend.com/close-grip-bench-press-mistakes/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

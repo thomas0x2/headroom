@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl your ribs to your hips"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades off the floor"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Shoulders down"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie on your back with your knees bent and feet flat."
+  },
+  {
+   "title": "Hands",
+   "text": "Touch the sides of your head lightly or cross your arms."
+  },
+  {
+   "title": "Curl",
+   "text": "Bring your ribs toward your hips and lift your shoulder blades."
+  },
+  {
+   "title": "Top",
+   "text": "Pause for a second. Your lower back stays on the floor."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Pulling on your neck",
+   "text": "Keep a fist of space under your chin."
+  },
+  {
+   "title": "Sitting all the way up",
+   "text": "Then your hips do the work. Stop when your shoulder blades are off the floor."
+  },
+  {
+   "title": "Rushing",
+   "text": "Slow reps are much harder. Use that."
+  },
+  {
+   "title": "Holding your breath",
+   "text": "Breathe out on the way up."
+  },
+  {
+   "title": "Too easy",
+   "text": "Hold a plate on your chest."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Crunches, PureGym",
+   "url": "https://www.puregym.com/exercises/abs/crunches/"
+  },
+  {
+   "title": "Ab exercises compared",
+   "url": "https://www.stmarys.ac.uk/document-library/pdfs/emg-of-trunk-exercises-and-implications.pdf"
+  }
+ ]
+}

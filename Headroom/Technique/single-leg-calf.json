@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Rise up high"
+  },
+  {
+   "at": 1.0,
+   "text": "Pause at the top"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Deep stretch"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Stand on a step with the ball of one foot. Hold a dumbbell on that side."
+  },
+  {
+   "title": "Balance",
+   "text": "Hold on to something with your other hand."
+  },
+  {
+   "title": "Rise",
+   "text": "Push up as high as you can."
+  },
+  {
+   "title": "Top",
+   "text": "Hold for a moment."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your heel is well below the step."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bouncing",
+   "text": "Pause at the bottom."
+  },
+  {
+   "title": "Short reps",
+   "text": "Put the dumbbell down before you cut the range."
+  },
+  {
+   "title": "Bending your knee to help",
+   "text": "Keep it straight."
+  },
+  {
+   "title": "Pulling yourself up with your hand",
+   "text": "Only use it for balance."
+  },
+  {
+   "title": "Rolling to the outside of your foot",
+   "text": "Push through the whole width of it."
+  }
+ ],
+ "note": "Do all reps on one leg, then switch.",
+ "sources": [
+  {
+   "title": "Single-leg calf raise, Hevy",
+   "url": "https://www.hevyapp.com/exercises/how-to-single-leg-standing-calf-raise-dumbbell/"
+  },
+  {
+   "title": "Standing and seated calf raise compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835"
+  },
+  {
+   "title": "Calf raises in the stretched range",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
+  }
+ ]
+}
