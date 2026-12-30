@@ -106,6 +106,7 @@ struct ProgressTabView: View {
         let records = Array(Records.all(in: data.sessions).reversed())
         let done = Set(data.sessions.flatMap(\.exercises).map(\.exerciseID))
         return VStack(alignment: .leading, spacing: 28) {
+            FatigueSection(fatigue: store.fatigue)
             RangePicker()
             VStack(alignment: .leading, spacing: 0) {
                 Text("Strength by muscle").font(.sectionTitle)
