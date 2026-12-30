@@ -164,6 +164,7 @@ struct ExerciseCard: View {
                     SetRow(number: index + 1, set: set, logID: log.id, exercise: exercise, unit: unit, focus: focus)
                 }
             }
+            RecordNotice(log: log, exercise: exercise)
             RestPicker(log: log, exercise: exercise)
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)

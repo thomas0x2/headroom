@@ -24,4 +24,10 @@ To add technique for an exercise, put these files in `Headroom/Technique`, named
 - **Rest**: 90 seconds for single-joint lifts, 2 minutes for other upper-body lifts and 3 for big leg lifts, plus 30 seconds after an all-out set. You can pick another time for any exercise.
 - **Easy week**: after eight weeks, or when at least half of the muscles aren't recovering.
 
+## Records and progress
+
+- **Records**: a set is a record when it is heavier than anything before it on that exercise, or has more reps than any set at that weight or more. Each exercise gets at most one per workout, and the first workout sets the baseline. Records are worked out from the log, so deleting a workout corrects them.
+- **Strength by muscle**: the average change in estimated one-rep max on the exercises that train the muscle directly. Each exercise is compared only with itself, and easy weeks are left out.
+- **Weekly sets**: hard sets for a muscle in each week of the plan, next to its current limit.
+
 The typical values, thresholds and 2.5-set margin are judgement calls. They are constants in `Recovery.swift` and `Planner.swift`. The simulated lifters in the tests check that the plan behaves, not that it matches real people. A limit can only be learned from volumes the lifter has tried.

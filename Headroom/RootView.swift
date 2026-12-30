@@ -1,7 +1,7 @@
 import HeadroomKit
 import SwiftUI
 
-enum AppTab: Hashable { case today, limits, plan, history }
+enum AppTab: Hashable { case today, limits, plan, progress, history }
 
 struct RootView: View {
     @Environment(Store.self) private var store
@@ -18,6 +18,7 @@ struct RootView: View {
                     Tab("Today", systemImage: "figure.strengthtraining.traditional", value: AppTab.today) { TodayView() }
                     Tab("Limits", systemImage: "gauge.with.needle", value: AppTab.limits) { LimitsView() }
                     Tab("Plan", systemImage: "calendar", value: AppTab.plan) { PlanView() }
+                    Tab("Progress", systemImage: "chart.line.uptrend.xyaxis", value: AppTab.progress) { ProgressTabView() }
                     Tab("History", systemImage: "clock", value: AppTab.history) { HistoryView() }
                 }
                 .fullScreenCover(isPresented: .constant(store.data?.active != nil)) { WorkoutView() }
