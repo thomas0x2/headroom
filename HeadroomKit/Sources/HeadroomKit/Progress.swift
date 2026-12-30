@@ -148,13 +148,13 @@ public enum Trends {
     }
 
     /// Weeks from the anchor, which can be the start of any week of the plan. Negative before it.
-    private static func week(of date: Date, anchor: Date) -> Int {
+    static func week(of date: Date, anchor: Date) -> Int {
         let calendar = Training.calendar
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: anchor), to: calendar.startOfDay(for: date)).day!
         return Int((Double(days) / 7).rounded(.down))
     }
 
-    private static func start(ofWeek week: Int, anchor: Date) -> Date {
+    static func start(ofWeek week: Int, anchor: Date) -> Date {
         Training.calendar.date(byAdding: .day, value: 7 * week, to: Training.calendar.startOfDay(for: anchor))!
     }
 

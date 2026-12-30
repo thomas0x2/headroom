@@ -1,6 +1,7 @@
 import Foundation
 import HeadroomKit
 import Observation
+import WidgetKit
 
 @MainActor @Observable
 final class Store {
@@ -39,6 +40,7 @@ final class Store {
     /// Updates the limits and fatigue, and moves the plan to a new week if one has started.
     func refresh() {
         guard var current = data else { return }
+        defer { updateWidget() }
         // The plan must not change while a workout is under way.
         if current.active == nil, Planner.advance(&current, now: now) {
             data = current
@@ -46,6 +48,11 @@ final class Store {
         }
         limits = RecoveryModel.limits(for: current, now: now)
         fatigue = Fatigue.current(for: current, limits: limits, now: now)
+    }
+
+    private func updateWidget() {
+        let volume = data.map { WeeklyVolume(sessions: $0.sessions, anchor: $0.plan.weekStart, limits: limits.mapValues(\.ceiling)) }
+        if SharedVolume.write(volume) { WidgetCenter.shared.reloadAllTimelines() }
     }
 
     func save() {
@@ -70,6 +77,7 @@ final class Store {
             try FileManager.default.moveItem(at: storage.url, to: storage.url.deletingLastPathComponent().appending(path: name))
             loadProblem = nil
             data = nil
+            updateWidget()
         } catch { loadProblem = error.localizedDescription }
     }
 

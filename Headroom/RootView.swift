@@ -25,6 +25,8 @@ struct RootView: View {
             }
         }
         .tint(.plateBlue)
+        // The widget opens the tab with the graphs.
+        .onOpenURL { if $0.absoluteString == "headroom:progress" { tab = .progress } }
         .alert("Your last change wasn't saved", isPresented: Binding(get: { store.saveProblem != nil }, set: { if !$0 { store.saveProblem = nil } })) {
             Button("Try again") { store.save() }
             Button("Close", role: .cancel) {}
