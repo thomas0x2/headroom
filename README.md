@@ -34,3 +34,7 @@ To add technique for an exercise, put these files in `Headroom/Technique`, named
 - **Weekly sets**: hard sets for a muscle in each week of the plan, next to its current limit.
 
 The typical values, thresholds and 2.5-set margin are judgement calls. They are constants in `Recovery.swift` and `Planner.swift`. The simulated lifters in the tests check that the plan behaves, not that it matches real people. A limit can only be learned from volumes the lifter has tried.
+
+## Protein
+
+The Today tab logs protein in one tap. The buttons become the amounts the lifter logs most often. The suggested goal is 1.6 g per kg of bodyweight a day, and the app says that up to 2.2 g may help some people. That follows [Morton et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/), where gains in fat-free mass levelled off at about 1.62 g per kg (95% interval 1.03 to 2.20). It's a guide, so protein never changes the training plan.

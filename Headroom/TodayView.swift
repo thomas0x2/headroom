@@ -12,7 +12,12 @@ struct TodayView: View {
                 if let data = store.data, let day = data.plan.nextDay {
                     content(data: data, day: day)
                 } else {
-                    ContentUnavailableView("No training days", systemImage: "calendar", description: Text("Add a day in the Plan tab to get a workout here."))
+                    VStack(spacing: 26) {
+                        ContentUnavailableView("No training days", systemImage: "calendar", description: Text("Add a day in the Plan tab to get a workout here."))
+                        ProteinCard()
+                    }
+                    .foregroundStyle(Color.ink)
+                    .padding(20)
                 }
             }
             .background(Color.chalk)
@@ -33,8 +38,10 @@ struct TodayView: View {
             }
             if items.isEmpty {
                 Text("Every muscle on this day is already at its weekly limit. Rest today, and the workout opens up again as older sessions drop out of the past seven days.")
+                ProteinCard()
             } else {
                 Button("Start workout") { checkingIn = day }.buttonStyle(PrimaryButtonStyle())
+                ProteinCard()
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Headroom after this workout").font(.sectionTitle)

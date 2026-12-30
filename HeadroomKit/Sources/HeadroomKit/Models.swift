@@ -220,6 +220,8 @@ public struct Profile: Codable, Hashable, Sendable {
     public var maxSetsPerSession: Int
     /// Nil means everything. Optional so that older logs still open.
     var equipmentChoice: [Equipment]?
+    /// Grams a day. Nil follows bodyweight. Optional so that older logs still open.
+    var proteinGoalChoice: Int?
     public var equipment: Set<Equipment> {
         get { Set(equipmentChoice ?? Equipment.allCases).union([.bodyweight]) }
         set { equipmentChoice = Equipment.allCases.filter(newValue.contains) }
@@ -245,6 +247,8 @@ public struct AppData: Codable, Hashable, Sendable {
     var savedPlans: [TrainingPlan]?
     /// When the lifter last turned down an effort test. Optional so that older logs still open.
     var testSkipped: Date?
+    /// Protein the lifter logged. Optional so that older logs still open.
+    var proteinLog: [ProteinEntry]?
     public init(profile: Profile, plan: PlanState, sessions: [WorkoutSession] = [], active: WorkoutSession? = nil) {
         self.profile = profile; self.plan = plan; self.sessions = sessions; self.active = active
     }
