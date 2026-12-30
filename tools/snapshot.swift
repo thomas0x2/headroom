@@ -41,8 +41,7 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         let muscle = ExerciseLibrary[day.exerciseIDs[0]]!.primary[0]
         let working = demoStore(weeks: 10)
         working.start(working.data!.plan.nextDay!, checkIn: CheckIn(soreness: [muscle: .stillSore]))
-        if let log = working.data?.active?.exercises.first { for set in log.sets.prefix(2) { working.toggleDone(set.id, in: log.id) } }
-        working.restStarted = .now; working.restEnds = .now + 100
+        if let log = working.data?.active?.exercises.first { for set in log.sets.prefix(2) { working.updateSet(set.id, in: log.id) { $0.isDone = true } } }
         let first = emptyStore()
         first.setUp(profile: Profile(), daysPerWeek: 3)
 

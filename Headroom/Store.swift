@@ -8,8 +8,9 @@ final class Store {
     private(set) var limits: [Muscle: RecoveryLimit] = [:]
     private(set) var loadProblem: String?
     var saveProblem: String?
-    var restEnds: Date?
-    var restStarted: Date = .now
+    private(set) var restEnds: Date?
+    private(set) var restStarted: Date = .now
+    private var restingSet: (set: UUID, log: UUID)?
 
     @ObservationIgnored private let storage: Storage
     @ObservationIgnored let clock: () -> Date
@@ -124,10 +125,43 @@ final class Store {
     func toggleDone(_ setID: UUID, in logID: UUID) {
         var isDone = false
         updateSet(setID, in: logID) { $0.isDone.toggle(); isDone = $0.isDone }
-        if isDone {
-            restStarted = now
-            restEnds = now.addingTimeInterval(120)
-        }
+        if isDone { startRest(after: setID, in: logID) } else if restingSet?.set == setID { endRest() }
+    }
+
+    // MARK: Rest
+
+    private func startRest(after setID: UUID, in logID: UUID) {
+        guard let active = data?.active, active.exercises.contains(where: { $0.sets.contains { !$0.isDone } }) else { return endRest() }
+        restingSet = (setID, logID)
+        restStarted = now
+        setRestEnd()
+    }
+
+    /// Ends the current rest the right time after it started.
+    private func setRestEnd() {
+        guard let data, let restingSet, let log = data.active?.exercises.first(where: { $0.id == restingSet.log }),
+              let exercise = ExerciseLibrary[log.exerciseID] else { return }
+        let seconds = data.rest(for: exercise, after: log.sets.first { $0.id == restingSet.set })
+        restEnds = restStarted.addingTimeInterval(Double(seconds))
+        RestAlert.schedule(at: restEnds!)
+    }
+
+    /// Nil goes back to the suggested time. A rest that is running for this exercise changes with it.
+    func chooseRest(_ seconds: Int?, for log: ExerciseLog) {
+        edit(refreshing: false) { $0.chooseRest(seconds, for: log.exerciseID) }
+        if let restEnds, restEnds > now, restingSet?.log == log.id { setRestEnd() }
+    }
+
+    func extendRest() {
+        guard let ends = restEnds else { return }
+        restEnds = ends.addingTimeInterval(30)
+        RestAlert.schedule(at: restEnds!)
+    }
+
+    func endRest() {
+        restEnds = nil
+        restingSet = nil
+        RestAlert.cancel()
     }
 
     func swap(_ logID: UUID, to exercise: Exercise) {
@@ -145,12 +179,12 @@ final class Store {
     }
 
     func finishWorkout() {
-        restEnds = nil
+        endRest()
         edit { $0.finishActive() }
     }
 
     func discardWorkout() {
-        restEnds = nil
+        endRest()
         edit { $0.active = nil }
     }
 }

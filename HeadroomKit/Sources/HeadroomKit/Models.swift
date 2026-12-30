@@ -201,6 +201,8 @@ public struct AppData: Codable, Hashable, Sendable {
     public var plan: PlanState
     public var sessions: [WorkoutSession]
     public var active: WorkoutSession?
+    /// Rest times the lifter picked, in seconds, by exercise. Optional so that older logs still open.
+    var restChoices: [String: Int]?
     public init(profile: Profile, plan: PlanState, sessions: [WorkoutSession] = [], active: WorkoutSession? = nil) {
         self.profile = profile; self.plan = plan; self.sessions = sessions; self.active = active
     }

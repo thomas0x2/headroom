@@ -280,7 +280,45 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
     }
 }
 
+@Suite struct RestTests {
+    func suggested(_ id: String, rir: Int? = nil) -> Int {
+        Rest.suggestion(for: ExerciseLibrary[id]!, after: rir.map { SetLog(weightKg: 50, reps: 8, rir: $0, isDone: true) })
+    }
+
+    @Test func biggerLiftsGetLongerRests() {
+        #expect(suggested("lateral-raise") == 90)
+        #expect(suggested("bench") == 120)
+        #expect(suggested("squat") == 180)
+        #expect(suggested("leg-extension") == 90)
+    }
+
+    @Test func anAllOutSetEarnsHalfAMinute() {
+        #expect(suggested("bench", rir: 0) == 150)
+        #expect(suggested("bench", rir: 1) == 120)
+    }
+
+    @Test func aChosenTimeReplacesTheSuggestionUntilItIsCleared() {
+        var data = newData()
+        let bench = ExerciseLibrary["bench"]!
+        #expect(data.rest(for: bench, after: nil) == 120)
+        data.chooseRest(240, for: "bench")
+        #expect(data.rest(for: bench, after: nil) == 240)
+        #expect(data.rest(for: ExerciseLibrary["squat"]!, after: nil) == 180)
+        data.chooseRest(nil, for: "bench")
+        #expect(data.rest(for: bench, after: nil) == 120)
+    }
+}
+
 @Suite struct StorageTests {
+    @Test func opensLogsSavedBeforeRestTimesExisted() throws {
+        var data = newData()
+        data.chooseRest(240, for: "bench")
+        var json = try JSONSerialization.jsonObject(with: Storage.encode(data)) as! [String: Any]
+        #expect(json.removeValue(forKey: "restChoices") != nil)
+        let old = try Storage.decode(JSONSerialization.data(withJSONObject: json))
+        #expect(old.chosenRest(for: "bench") == nil)
+    }
+
     @Test func roundTrip() throws {
         let url = URL.temporaryDirectory.appending(path: "headroom-\(UUID().uuidString)/training.json")
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }

@@ -48,37 +48,49 @@ struct WorkoutView: View {
                                 Button("Finish workout") { store.finishWorkout() }
                             } message: { Text("Only the sets you ticked are saved.") }
                     }
-                    ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focus = nil } }
                 }
-                .safeAreaInset(edge: .bottom) { RestBar() }
+                .safeAreaInset(edge: .bottom) { RestBar(focus: $focus) }
                 .sensoryFeedback(.success, trigger: done) { $1 > $0 }
             }
         }
     }
 }
 
+/// The running rest. While a weight is being typed, it also holds the button that closes the keyboard,
+/// because iOS's own row above the keyboard covers this bar.
 struct RestBar: View {
     @Environment(Store.self) private var store
+    var focus: FocusState<UUID?>.Binding
 
     var body: some View {
-        if let ends = store.restEnds {
-            TimelineView(.periodic(from: store.restStarted, by: 1)) { timeline in
-                let left = ends.timeIntervalSince(timeline.date)
-                HStack(spacing: 14) {
-                    if left > 0 {
-                        Text("Rest").foregroundStyle(Color.steel)
-                        Text(Duration.seconds(left.rounded(.up)).formatted(.time(pattern: .minuteSecond)))
-                            .font(.title2.weight(.semibold).monospacedDigit())
-                        Spacer()
-                        Button("Add 30 s") { store.restEnds = ends.addingTimeInterval(30) }.frame(minHeight: 44)
-                        Button("Skip") { store.restEnds = nil }.frame(minHeight: 44)
-                    } else {
-                        Text("Rest is over").font(.headline)
-                        Spacer()
-                        Button("Close") { store.restEnds = nil }.frame(minHeight: 44)
+        let isTyping = focus.wrappedValue != nil
+        if store.restEnds != nil || isTyping {
+            HStack(spacing: 14) {
+                if let ends = store.restEnds {
+                    TimelineView(.periodic(from: store.restStarted, by: 1)) { timeline in
+                        let left = ends.timeIntervalSince(timeline.date)
+                        HStack(spacing: 14) {
+                            if left > 0 {
+                                Text("Rest").foregroundStyle(Color.steel)
+                                Text(Duration.seconds(left.rounded(.up)).formatted(.time(pattern: .minuteSecond)))
+                                    .font(.title2.weight(.semibold).monospacedDigit())
+                            } else {
+                                Text("Rest is over").font(.headline)
+                            }
+                            Spacer()
+                            if !isTyping {
+                                if left > 0 { Button("Add 30 s") { store.extendRest() }.frame(minHeight: 44) }
+                                Button(left > 0 ? "Skip" : "Close") { store.endRest() }.frame(minHeight: 44)
+                            }
+                        }
+                        .sensoryFeedback(.impact, trigger: left <= 0)
                     }
+                } else {
+                    Spacer()
                 }
-                .sensoryFeedback(.impact, trigger: left <= 0)
+                if isTyping {
+                    Button("Done") { focus.wrappedValue = nil }.fontWeight(.semibold).frame(minHeight: 44)
+                }
             }
             .foregroundStyle(Color.ink)
             .padding(.horizontal, 20).padding(.vertical, 8)
@@ -149,11 +161,44 @@ struct ExerciseCard: View {
                     SetRow(number: index + 1, set: set, logID: log.id, exercise: exercise, unit: unit, focus: focus)
                 }
             }
+            RestPicker(log: log, exercise: exercise)
         }
-        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 16)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
         .background(Color.surface, in: .rect(cornerRadius: 14))
     }
 }
+
+/// The rest that starts when a set is ticked: the app's suggestion, or a time the lifter picks for this exercise.
+struct RestPicker: View {
+    @Environment(Store.self) private var store
+    let log: ExerciseLog
+    let exercise: Exercise
+
+    var body: some View {
+        let chosen = store.data?.chosenRest(for: exercise.id)
+        let suggested = Rest.suggestion(for: exercise, after: log.sets.last(where: \.isDone))
+        Menu {
+            Picker("Rest between sets", selection: Binding(get: { chosen }, set: { store.chooseRest($0, for: log) })) {
+                Text("Suggested, \(restText(suggested))").tag(Int?.none)
+                ForEach(Rest.choices, id: \.self) { Text(restText($0)).tag(Int?.some($0)) }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "timer").foregroundStyle(Color.plateBlue)
+                Text("Rest \(restText(chosen ?? suggested))").font(.figure)
+                Text(chosen == nil ? "suggested" : "your choice").font(.subheadline).foregroundStyle(Color.steel)
+                Spacer()
+                Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.steel)
+            }
+            .foregroundStyle(Color.ink)
+            .frame(minHeight: 44).contentShape(.rect)
+        }
+        .accessibilityLabel("Rest between sets of \(exercise.name)")
+        .accessibilityValue("\(restText(chosen ?? suggested)), \(chosen == nil ? "suggested" : "your choice")")
+    }
+}
+
+func restText(_ seconds: Int) -> String { Duration.seconds(seconds).formatted(.time(pattern: .minuteSecond)) }
 
 struct SetRow: View {
     @Environment(Store.self) private var store
@@ -179,6 +224,8 @@ struct SetRow: View {
                 .onAppear { show(set.weightKg) }
                 .onChange(of: set.weightKg) { _, kg in if focus.wrappedValue != set.id { show(kg) } }
                 .onChange(of: weightField) { if focus.wrappedValue == set.id { commit() } }
+                // Text that couldn't be saved gives way to the saved weight.
+                .onChange(of: focus.wrappedValue) { old, _ in if old == set.id { show(set.weightKg) } }
             Menu {
                 Picker("Reps", selection: Binding(get: { set.reps }, set: { reps in store.updateSet(set.id, in: logID) { $0.reps = reps } })) {
                     ForEach(0...40, id: \.self) { Text("\($0)").tag($0) }
