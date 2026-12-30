@@ -6,6 +6,8 @@ import Observation
 final class Store {
     private(set) var data: AppData?
     private(set) var limits: [Muscle: RecoveryLimit] = [:]
+    /// Estimated fatigue left in each muscle, from 0 to 1.
+    private(set) var fatigue: [Muscle: Double] = [:]
     private(set) var loadProblem: String?
     var saveProblem: String?
     private(set) var restEnds: Date?
@@ -34,7 +36,7 @@ final class Store {
         }
     }
 
-    /// Updates the limits and moves the plan to a new week if one has started.
+    /// Updates the limits and fatigue, and moves the plan to a new week if one has started.
     func refresh() {
         guard var current = data else { return }
         // The plan must not change while a workout is under way.
@@ -43,6 +45,7 @@ final class Store {
             save()
         }
         limits = RecoveryModel.limits(for: current, now: now)
+        fatigue = Fatigue.current(for: current, limits: limits, now: now)
     }
 
     func save() {
