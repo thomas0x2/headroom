@@ -14,4 +14,10 @@ A lift tracker for iPhone (iOS 18 or later) that plans training for muscle size 
 - **Sets**: start at about 60% of the ceiling. Add one only when strength has stalled for two weeks and recovery is good. Take two away when recovery is poor.
 - **Easy week**: after eight weeks, or when at least half of the muscles aren't recovering.
 
+## Records and progress
+
+- **Records**: a set is a record when it is heavier than anything before it on that exercise, or has more reps than any set at that weight or more. Each exercise gets at most one per workout, and the first workout sets the baseline. Records are worked out from the log, so deleting a workout corrects them.
+- **Strength by muscle**: the average change in estimated one-rep max on the exercises that train the muscle directly. Each exercise is compared only with itself, and easy weeks are left out.
+- **Weekly sets**: hard sets for a muscle in each week of the plan, next to its current limit.
+
 The typical values, thresholds and 2.5-set margin are judgement calls. They are constants in `Recovery.swift` and `Planner.swift`. The simulated lifters in the tests check that the plan behaves, not that it matches real people. A limit can only be learned from volumes the lifter has tried.
