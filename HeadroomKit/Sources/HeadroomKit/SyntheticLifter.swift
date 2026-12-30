@@ -62,10 +62,10 @@ public struct SyntheticLifter {
             let own = exercise.usesBodyweight ? session.bodyweightKg : 0
             for j in session.exercises[i].sets.indices {
                 var set = session.exercises[i].sets[j]
-                let weight = set.weightKg ?? exercise.rounded(max / (1 + Double(set.reps + 3) / 30), unit: data.profile.unit)
+                let weight = set.weightKg ?? exercise.rounded(max / (1 + Double(exercise.repLow + 3) / 30), unit: data.profile.unit)
                 let possible = Swift.max(1, Int((30 * (max / (weight + own) - 1)).rounded()))
                 set.weightKg = weight
-                set.reps = min(set.reps, possible)
+                set.reps = min(exercise.repHigh, Swift.max(1, possible - set.rir))
                 set.rir = min(4, possible - set.reps)
                 set.isDone = true
                 session.exercises[i].sets[j] = set

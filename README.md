@@ -18,7 +18,7 @@ To add technique for an exercise, put these files in `Headroom/Technique`, named
 
 ## How the plan works
 
-- **Weight**: reps go up until every set reaches the top of the range, then weight goes up one step. Missing the bottom of the range lowers it.
+- **Weight**: each exercise has a rep range. The weight stays until every set reaches the top of the range, then goes up one step. It comes down when at least half of the sets miss the bottom of the range.
 - **Limit**: each session shows whether a muscle recovered from its past seven days of sets, using strength against the recent best and reported soreness. A Bayesian estimate starts at a typical value and moves with that evidence. The plan's ceiling stays 2.5 sets or more under the estimate.
 - **Sets**: start at about 60% of the ceiling. Add one only when strength has stalled for two weeks and recovery is good. Take two away when recovery is poor.
 - **Rest**: 90 seconds for single-joint lifts, 2 minutes for other upper-body lifts and 3 for big leg lifts, plus 30 seconds after an all-out set. You can pick another time for any exercise.

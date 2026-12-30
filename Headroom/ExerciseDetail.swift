@@ -70,7 +70,7 @@ struct ExerciseDetail: View {
                     fact("Trains", exercise.primary.map(\.name).joined(separator: ", "))
                     if !exercise.secondary.isEmpty { fact("Also works", exercise.secondary.map(\.name).joined(separator: ", ")) }
                     fact("Equipment", exercise.equipment.name)
-                    fact("Reps", "\(exercise.repLow) to \(exercise.repHigh)")
+                    fact("Reps", exercise.repRange)
                     if let data = store.data { fact("Rest between sets", restText(data.rest(for: exercise, after: nil))) }
                     if technique == nil { Text("Technique for this exercise isn't in the app yet.").foregroundStyle(Color.steel) }
                 }

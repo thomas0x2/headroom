@@ -164,7 +164,7 @@ import Testing
         data.swapInWorkout(data.active!.exercises[0].id, to: ExerciseLibrary["db-bench"]!, now: start)
         #expect(data.active!.exercises[0].exerciseID == "db-bench")
         #expect(data.active!.exercises[0].sets.map(\.weightKg) == Array(repeating: 30, count: count))
-        #expect(data.active!.exercises[0].sets.allSatisfy { $0.reps == 10 })
+        #expect(data.active!.exercises[0].sets.allSatisfy { $0.reps == 0 })
     }
 
     @Test func finishedSetsAreNeverSwappedOrRemoved() {

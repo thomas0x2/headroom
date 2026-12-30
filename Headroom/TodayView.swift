@@ -78,7 +78,8 @@ struct PrescriptionRow: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(item.exercise.name).font(.body.weight(.medium))
                 Spacer()
-                Text("\(item.sets) × \(item.reps)").font(.figure)
+                Text("\(item.sets) × \(item.exercise.repRange)").font(.figure)
+                    .accessibilityLabel("\(item.sets) sets of \(item.exercise.repLow) to \(item.exercise.repHigh) reps")
             }
             Text(weightText(item.weightKg, exercise: item.exercise, unit: unit)).font(.subheadline).foregroundStyle(Color.steel)
             if let note = item.note { Text(note).font(.footnote).foregroundStyle(Color.plateBlue) }

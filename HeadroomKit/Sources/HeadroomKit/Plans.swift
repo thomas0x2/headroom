@@ -75,25 +75,25 @@ extension AppData {
 
     // MARK: Changing the workout under way
 
-    /// Gives a logged exercise's place to another one, with that exercise's own weight and reps.
+    /// Gives a logged exercise's place to another one, with that exercise's own weight.
     public mutating func swapInWorkout(_ logID: UUID, to exercise: Exercise, now: Date) {
         guard let i = active?.exercises.firstIndex(where: { $0.id == logID }),
               !active!.exercises[i].sets.contains(where: \.isDone),
               !active!.exercises.contains(where: { $0.exerciseID == exercise.id }) else { return }
-        let load = Prescriber.load(for: exercise, data: self, checkIn: active!.checkIn, now: now)
+        let weight = Prescriber.weight(for: exercise, data: self, checkIn: active!.checkIn, now: now)
         active!.exercises[i].exerciseID = exercise.id
         active!.exercises[i].note = nil
         for s in active!.exercises[i].sets.indices {
-            active!.exercises[i].sets[s].weightKg = load.weightKg
-            active!.exercises[i].sets[s].reps = load.reps
+            active!.exercises[i].sets[s].weightKg = weight
+            active!.exercises[i].sets[s].reps = 0
         }
     }
 
     /// Adds two sets of an exercise to the end of the workout, and says so if they take a muscle past its limit.
     public mutating func addToWorkout(_ exercise: Exercise, limits: [Muscle: RecoveryLimit], now: Date) {
         guard let session = active, !session.exercises.contains(where: { $0.exerciseID == exercise.id }) else { return }
-        let load = Prescriber.load(for: exercise, data: self, checkIn: session.checkIn, now: now)
-        let set = { SetLog(weightKg: load.weightKg, reps: load.reps, rir: session.isDeload ? 4 : 2) }
+        let weight = Prescriber.weight(for: exercise, data: self, checkIn: session.checkIn, now: now)
+        let set = { SetLog(weightKg: weight, rir: session.isDeload ? 4 : 2) }
         var log = ExerciseLog(exerciseID: exercise.id, sets: [set(), set()])
         let over = (exercise.primary + exercise.secondary).first { muscle in
             guard let limit = limits[muscle] else { return false }

@@ -190,26 +190,48 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
 }
 
 @Suite struct PrescriberTests {
-    func next(_ sessions: [WorkoutSession], hold: Bool = false, deload: Bool = false, at n: Int = 7, unit: WeightUnit = .kg) -> (weightKg: Double?, reps: Int) {
-        Prescriber.nextLoad(for: ExerciseLibrary["bench"]!, sessions: sessions, unit: unit, hold: hold, deload: deload, now: day(n))
+    func next(_ sessions: [WorkoutSession], hold: Bool = false, deload: Bool = false, at n: Int = 7, unit: WeightUnit = .kg) -> Double? {
+        Prescriber.nextWeight(for: ExerciseLibrary["bench"]!, sessions: sessions, unit: unit, hold: hold, deload: deload, now: day(n))
     }
 
     @Test func progression() {
         // Bench press uses 6 to 10 reps.
-        #expect(next([]).weightKg == nil)
-        #expect(next([benchSession(0, reps: 7)]) == (80, 8))
-        #expect(next([benchSession(0, reps: 10)]) == (82.5, 6))
-        #expect(next([benchSession(0, reps: 10, rir: 0)]) == (80, 10))
-        #expect(next([benchSession(0, reps: 4, rir: 0)]) == (75, 6))
-        #expect(next([benchSession(0, reps: 10)], hold: true) == (80, 10))
-        #expect(next([benchSession(0, reps: 10)], deload: true) == (72.5, 6))
-        #expect(next([benchSession(0, reps: 10)], at: 30) == (72.5, 6))
+        #expect(next([]) == nil)
+        #expect(next([benchSession(0, reps: 7)]) == 80)
+        #expect(next([benchSession(0, reps: 10)]) == 82.5)
+        #expect(next([benchSession(0, reps: 10, rir: 0)]) == 80)
+        #expect(next([benchSession(0, reps: 4, rir: 0)]) == 75)
+        #expect(next([benchSession(0, reps: 10)], hold: true) == 80)
+        #expect(next([benchSession(0, reps: 10)], deload: true) == 72.5)
+        #expect(next([benchSession(0, reps: 10)], at: 30) == 72.5)
+    }
+
+    @Test func weightFollowsAllSetsInTheRange() {
+        func after(_ reps: [Int]) -> Double? {
+            var session = benchSession(0, sets: reps.count)
+            for (i, r) in reps.enumerated() { session.exercises[0].sets[i].reps = r }
+            return next([session])
+        }
+        #expect(after([10, 10, 10, 10]) == 82.5)
+        #expect(after([12, 11, 10, 10]) == 82.5)
+        #expect(after([10, 10, 10, 9]) == 80)
+        // One short set at the end is ordinary fatigue. Half of them means the weight is too heavy.
+        #expect(after([9, 8, 7, 5]) == 80)
+        #expect(after([7, 6, 5, 5]) == 75)
+    }
+
+    @Test func aNewWorkoutHasNoRepsFilledIn() {
+        let data = newData()
+        let items = Prescriber.prescribe(day: data.plan.days[0], data: data, limits: RecoveryModel.limits(for: data, now: start), checkIn: nil, now: start)
+        let session = Prescriber.makeSession(day: data.plan.days[0], prescriptions: items, checkIn: nil, data: data, now: start)
+        #expect(session.exercises.flatMap(\.sets).allSatisfy { $0.reps == 0 && !$0.isDone })
+        #expect(ExerciseLibrary["bench"]!.repRange == "6–10")
     }
 
     @Test func poundsMoveInPounds() {
         let kg = WeightUnit.lb.toKg(185)
         let r = next([benchSession(0, weight: kg, reps: 10)], unit: .lb)
-        #expect(WeightUnit.lb.format(r.weightKg!) == "190")
+        #expect(WeightUnit.lb.format(r!) == "190")
     }
 
     @Test func soreMusclesGetFewerSets() {

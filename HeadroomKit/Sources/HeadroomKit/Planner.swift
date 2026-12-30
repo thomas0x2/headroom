@@ -187,7 +187,6 @@ public struct Prescription: Hashable, Sendable, Identifiable {
     public var id: String { exercise.id }
     public var exercise: Exercise
     public var sets: Int
-    public var reps: Int
     public var rir: Int
     /// Nil until the exercise has been logged once.
     public var weightKg: Double?
@@ -195,7 +194,7 @@ public struct Prescription: Hashable, Sendable, Identifiable {
 }
 
 public enum Prescriber {
-    /// Today's sets, reps and weights for a training day, adjusted to how the lifter feels.
+    /// Today's sets and weights for a training day, adjusted to how the lifter feels.
     public static func prescribe(day: TrainingDay, data: AppData, limits: [Muscle: RecoveryLimit],
                                  checkIn: CheckIn?, now: Date) -> [Prescription] {
         let plan = Planner.setPlan(for: data.plan, maxSetsPerSession: data.profile.maxSetsPerSession, limits: limits)[day.id] ?? [:]
@@ -217,10 +216,10 @@ public enum Prescriber {
                 note = "Low energy: 1 set off"
             }
             let holdBack = lowEnergy || feelings.contains { $0 != .recovered }
-            let load = nextLoad(for: exercise, sessions: data.sessions, unit: data.profile.unit,
-                                hold: holdBack, deload: deload, now: now)
-            return Prescription(exercise: exercise, sets: sets, reps: load.reps, rir: deload ? 4 : 2,
-                                weightKg: load.weightKg, note: note)
+            let weight = nextWeight(for: exercise, sessions: data.sessions, unit: data.profile.unit,
+                                    hold: holdBack, deload: deload, now: now)
+            return Prescription(exercise: exercise, sets: sets, rir: deload ? 4 : 2,
+                                weightKg: weight, note: note)
         }
 
         // Extra sessions can bring the rolling week over the limit even when the plan itself is under it.
@@ -237,37 +236,35 @@ public enum Prescriber {
         return items.filter { $0.sets > 0 }
     }
 
-    /// Weight and reps for an exercise that replaces another one mid-workout.
-    public static func load(for exercise: Exercise, data: AppData, checkIn: CheckIn?, now: Date) -> (weightKg: Double?, reps: Int) {
+    /// Weight for an exercise that replaces another one mid-workout.
+    public static func weight(for exercise: Exercise, data: AppData, checkIn: CheckIn?, now: Date) -> Double? {
         let sore = exercise.primary.contains { (checkIn?.soreness[$0] ?? .recovered) != .recovered }
-        return nextLoad(for: exercise, sessions: data.sessions, unit: data.profile.unit,
-                        hold: sore || checkIn?.energy == .low, deload: data.plan.phase == .deload, now: now)
+        return nextWeight(for: exercise, sessions: data.sessions, unit: data.profile.unit,
+                          hold: sore || checkIn?.energy == .low, deload: data.plan.phase == .deload, now: now)
     }
 
-    /// Adds reps until the top of the range, then adds weight.
-    static func nextLoad(for exercise: Exercise, sessions: [WorkoutSession], unit: WeightUnit,
-                         hold: Bool, deload: Bool, now: Date) -> (weightKg: Double?, reps: Int) {
+    /// Keeps the weight until every set reaches the top of the rep range, then adds a step.
+    static func nextWeight(for exercise: Exercise, sessions: [WorkoutSession], unit: WeightUnit,
+                           hold: Bool, deload: Bool, now: Date) -> Double? {
         let last = sessions.reversed().lazy.filter { !$0.isDeload }.compactMap { session -> (Date, [SetLog])? in
             let sets = session.exercises.filter { $0.exerciseID == exercise.id }.flatMap(\.sets).filter(\.countsTowardVolume)
             return sets.isEmpty ? nil : (session.date, sets)
         }.first
-        guard let (date, sets) = last else { return (exercise.usesBodyweight ? 0 : nil, exercise.repLow) }
+        guard let (date, sets) = last else { return exercise.usesBodyweight ? 0 : nil }
 
         let weight = sets.compactMap(\.weightKg).max() ?? 0
         let top = sets.filter { ($0.weightKg ?? 0) == weight }
-        let reps = top.map(\.reps).min()!
         let rir = Double(top.map(\.rir).reduce(0, +)) / Double(top.count)
         let step = exercise.step(in: unit)
         func lighter(_ factor: Double) -> Double {
             max(0, min(exercise.rounded(weight * factor, unit: unit), weight - step))
         }
-        let clamped = min(max(reps, exercise.repLow), exercise.repHigh)
 
-        if deload || now.timeIntervalSince(date) > 21 * 86_400 { return (lighter(0.9), exercise.repLow) }
-        if reps < exercise.repLow { return (lighter(0.95), exercise.repLow) }
-        if hold || rir < 1 { return (weight, clamped) }
-        if reps >= exercise.repHigh { return (weight + step, exercise.repLow) }
-        return (weight, clamped + 1)
+        if deload || now.timeIntervalSince(date) > 21 * 86_400 { return lighter(0.9) }
+        // Reps drop from set to set, so one short set at the end doesn't mean the weight is too heavy.
+        if top.filter({ $0.reps < exercise.repLow }).count * 2 >= top.count { return lighter(0.95) }
+        if hold || rir < 1 { return weight }
+        return top.allSatisfy { $0.reps >= exercise.repHigh } ? weight + step : weight
     }
 
     /// Turns a prescription into a session that is ready to log.
@@ -276,7 +273,7 @@ public enum Prescriber {
         WorkoutSession(date: now, dayID: day.id, name: day.name, checkIn: checkIn,
                        exercises: prescriptions.map { p in
                            ExerciseLog(exerciseID: p.exercise.id,
-                                       sets: (0..<p.sets).map { _ in SetLog(weightKg: p.weightKg, reps: p.reps, rir: p.rir) },
+                                       sets: (0..<p.sets).map { _ in SetLog(weightKg: p.weightKg, rir: p.rir) },
                                        note: p.note)
                        },
                        isDeload: data.plan.phase == .deload, bodyweightKg: data.profile.bodyweightKg)

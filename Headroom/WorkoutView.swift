@@ -15,7 +15,7 @@ struct WorkoutView: View {
             NavigationStack {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
-                        Text(session.isDeload ? "Easy week. Stop with about 4 reps left in each set." : "Stop each set with about 2 reps left.")
+                        Text(session.isDeload ? "Easy week. Stop with about 4 reps left in each set." : "Stop each set with about 2 reps left. The weight goes up next time once every set reaches the top of its rep range.")
                             .foregroundStyle(Color.steel)
                         ForEach(session.exercises) { log in
                             if let exercise = ExerciseLibrary[log.exerciseID] {
@@ -149,7 +149,7 @@ struct ExerciseCard: View {
             }
             if let note = log.note { Text(note).font(.footnote).foregroundStyle(Color.plateBlue) }
             if isFirstTime {
-                Text("First time: pick a weight you could lift about \(exercise.repLow + 2) times.").font(.footnote).foregroundStyle(Color.steel)
+                Text("First time: pick a weight you could lift \(exercise.repLow + 2) to \(exercise.repHigh + 2) times.").font(.footnote).foregroundStyle(Color.steel)
             }
             Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                 GridRow {
@@ -186,7 +186,7 @@ struct ExerciseCard: View {
             Button("Add a set") {
                 store.edit(refreshing: false) { data in
                     guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }), let last = log.sets.last else { return }
-                    data.active!.exercises[i].sets.append(SetLog(weightKg: last.weightKg, reps: last.reps, rir: last.rir))
+                    data.active!.exercises[i].sets.append(SetLog(weightKg: last.weightKg, rir: last.rir))
                 }
             }
             if log.sets.count > 1, log.sets.last?.isDone == false {
@@ -266,26 +266,37 @@ struct SetRow: View {
                 // Text that couldn't be saved gives way to the saved weight.
                 .onChange(of: focus.wrappedValue) { old, _ in if old == set.id { show(set.weightKg) } }
             Menu {
-                Picker("Reps", selection: Binding(get: { set.reps }, set: { reps in store.updateSet(set.id, in: logID) { $0.reps = reps } })) {
-                    ForEach(0...40, id: \.self) { Text("\($0)").tag($0) }
+                Picker("Reps", selection: Binding(get: { hasReps ? set.reps : nil }, set: { reps in store.updateSet(set.id, in: logID) { $0.reps = reps ?? 0 } })) {
+                    ForEach(1...40, id: \.self) { Text("\($0)").tag(Int?.some($0)) }
                 }
-            } label: { cell("\(set.reps)") }
-                .accessibilityLabel("Reps, set \(number)").accessibilityValue("\(set.reps)")
+            } label: { cell(hasReps ? "\(set.reps)" : exercise.repRange, isEntered: hasReps) }
+                .accessibilityLabel("Reps, set \(number)").accessibilityValue(hasReps ? "\(set.reps)" : "Aim for \(exercise.repLow) to \(exercise.repHigh)")
             Menu {
                 Picker("Reps you had left", selection: Binding(get: { set.rir }, set: { rir in store.updateSet(set.id, in: logID) { $0.rir = rir } })) {
                     ForEach(0...5, id: \.self) { Text($0 == 0 ? "None left" : $0 == 5 ? "5 or more" : "\($0) left").tag($0) }
                 }
             } label: { cell(set.rir == 5 ? "5+" : "\(set.rir)") }
                 .accessibilityLabel("Reps left, set \(number)").accessibilityValue("\(set.rir)")
-            Button {
-                focus.wrappedValue = nil
-                store.toggleDone(set.id, in: logID)
-            } label: {
-                Image(systemName: "checkmark")
-                    .font(.body.weight(.bold))
-                    .foregroundStyle(set.isDone ? Color.onBlue : .shaft)
-                    .frame(width: 50, height: 46)
-                    .background(set.isDone ? Color.plateBlue : .chalk, in: .rect(cornerRadius: 8))
+            Group {
+                if hasReps {
+                    Button {
+                        focus.wrappedValue = nil
+                        store.toggleDone(set.id, in: logID)
+                    } label: { tick }
+                } else {
+                    // The range is only a goal, so ticking asks what was really done.
+                    Menu {
+                        Section("Reps you did") {
+                            ForEach(max(1, exercise.repLow - 3)...(exercise.repHigh + 3), id: \.self) { reps in
+                                Button("\(reps)") {
+                                    focus.wrappedValue = nil
+                                    store.finishSet(set.id, reps: reps, in: logID)
+                                }
+                            }
+                        }
+                    } label: { tick }
+                    .menuOrder(.fixed)
+                }
             }
             .buttonStyle(.plain)
             .disabled(!set.isDone && set.weightKg == nil && !exercise.usesBodyweight)
@@ -294,8 +305,19 @@ struct SetRow: View {
         }
     }
 
-    private func cell(_ text: String) -> some View {
-        Text(text).font(.figure).foregroundStyle(Color.ink)
+    private var hasReps: Bool { self.set.reps > 0 || self.set.isDone }
+
+    private var tick: some View {
+        Image(systemName: "checkmark")
+            .font(.body.weight(.bold))
+            .foregroundStyle(set.isDone ? Color.onBlue : .shaft)
+            .frame(width: 50, height: 46)
+            .background(set.isDone ? Color.plateBlue : .chalk, in: .rect(cornerRadius: 8))
+    }
+
+    private func cell(_ text: String, isEntered: Bool = true) -> some View {
+        Text(text).font(.figure).foregroundStyle(isEntered ? Color.ink : .steel)
+            .lineLimit(1).minimumScaleFactor(0.7)
             .frame(minWidth: 48, maxWidth: .infinity, minHeight: 46)
             .background(Color.chalk, in: .rect(cornerRadius: 8))
     }

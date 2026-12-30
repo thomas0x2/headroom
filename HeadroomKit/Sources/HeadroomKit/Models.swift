@@ -54,6 +54,9 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
         self.stepKg = stepKg; self.repLow = repLow; self.repHigh = repHigh; self.usesBodyweight = usesBodyweight
     }
 
+    /// The reps to aim for in each set, such as "6–10".
+    public var repRange: String { "\(repLow)–\(repHigh)" }
+
     /// Trains more than one muscle, so it needs longer rests.
     public var isCompound: Bool { primary.count + secondary.count > 1 }
 
@@ -79,12 +82,13 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
 public struct SetLog: Codable, Hashable, Sendable, Identifiable {
     public var id: UUID
     public var weightKg: Double?
+    /// Zero until the lifter enters what they did.
     public var reps: Int
     /// Reps in reserve: how many more the lifter could have done.
     public var rir: Int
     public var isDone: Bool
 
-    public init(id: UUID = UUID(), weightKg: Double?, reps: Int, rir: Int, isDone: Bool = false) {
+    public init(id: UUID = UUID(), weightKg: Double?, reps: Int = 0, rir: Int, isDone: Bool = false) {
         self.id = id; self.weightKg = weightKg; self.reps = reps; self.rir = rir; self.isDone = isDone
     }
 

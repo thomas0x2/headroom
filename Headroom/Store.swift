@@ -137,6 +137,12 @@ final class Store {
         if isDone { startRest(after: setID, in: logID) } else if restingSet?.set == setID { endRest() }
     }
 
+    /// Ticks a set with the reps the lifter did.
+    func finishSet(_ setID: UUID, reps: Int, in logID: UUID) {
+        updateSet(setID, in: logID) { $0.reps = reps }
+        toggleDone(setID, in: logID)
+    }
+
     // MARK: Rest
 
     private func startRest(after setID: UUID, in logID: UUID) {
