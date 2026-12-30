@@ -1,0 +1,9 @@
+.build/
+DerivedData/
+xcuserdata/
+.DS_Store
+*.xcuserstate
+node_modules/
+.env*
+.vercel/
+Signing.local.xcconfig

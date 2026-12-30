@@ -1,0 +1,1 @@
+{ "name": "headroom-whoop", "private": true, "type": "module", "scripts": { "test": "node --test" } }
