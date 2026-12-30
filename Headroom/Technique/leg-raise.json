@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lift your legs"
+  },
+  {
+   "at": 1.0,
+   "text": "Curl your hips up"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hang still"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hang",
+   "text": "Hold the bar at shoulder width and pull your shoulders down a little."
+  },
+  {
+   "title": "Brace",
+   "text": "Tighten your belly and squeeze your legs together."
+  },
+  {
+   "title": "Lift",
+   "text": "Raise your legs in front of you. A small knee bend is fine."
+  },
+  {
+   "title": "Top",
+   "text": "Get your legs level and tuck your hips up toward your ribs."
+  },
+  {
+   "title": "Lower",
+   "text": "Come down slowly until you hang still."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Swinging",
+   "text": "Stop fully at the bottom before the next rep."
+  },
+  {
+   "title": "Only lifting your legs",
+   "text": "Curl your hips up at the top. That is the part your abs do."
+  },
+  {
+   "title": "Dropping your legs",
+   "text": "Lower them for about two seconds."
+  },
+  {
+   "title": "Not reaching level",
+   "text": "Bend your knees more and get the full height."
+  },
+  {
+   "title": "Grip giving out first",
+   "text": "Use straps or a captain's chair."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hanging leg raise guide, BarBend",
+   "url": "https://barbend.com/hanging-leg-raises/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

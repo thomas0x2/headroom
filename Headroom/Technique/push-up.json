@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower as one straight line"
+  },
+  {
+   "at": 2.0,
+   "text": "Chest just above the floor"
+  },
+  {
+   "at": 2.2,
+   "text": "Push the floor away"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hands",
+   "text": "Put your hands a little wider than your shoulders, in line with your chest."
+  },
+  {
+   "title": "Body",
+   "text": "Make a straight line from head to heels. Tighten your belly and glutes."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your elbows and bring your chest down, elbows about 45° from your body."
+  },
+  {
+   "title": "Bottom",
+   "text": "Get your chest close to the floor without resting on it."
+  },
+  {
+   "title": "Push",
+   "text": "Push the floor away until your arms are straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips sagging",
+   "text": "Squeeze your glutes and belly. If you can't hold the line, put your hands on a bench."
+  },
+  {
+   "title": "Hips up in the air",
+   "text": "Bring them down in line with your shoulders and heels."
+  },
+  {
+   "title": "Elbows straight out",
+   "text": "Turn them back toward your feet a little."
+  },
+  {
+   "title": "Half reps",
+   "text": "Go close to the floor and all the way up."
+  },
+  {
+   "title": "Head dropping",
+   "text": "Look at the floor just in front of your hands."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Push-up variants compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4732391"
+  },
+  {
+   "title": "Push-up mistakes, Garage Gym Reviews",
+   "url": "https://www.garagegymreviews.com/push-up-mistakes"
+  }
+ ]
+}

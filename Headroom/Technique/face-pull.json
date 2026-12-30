@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull toward your face"
+  },
+  {
+   "at": 1.0,
+   "text": "Hands beside your ears"
+  },
+  {
+   "at": 1.3,
+   "text": "Let it go slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley at about eye height or a bit above. Hold the rope and step back."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand with soft knees and a tight belly."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull the rope toward your face and let your hands move apart."
+  },
+  {
+   "title": "Finish",
+   "text": "End with your hands beside your ears and your elbows out to the side."
+  },
+  {
+   "title": "Return",
+   "text": "Straighten your arms slowly without letting your body get pulled forward."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Too much weight",
+   "text": "If you lean back to move it, go lighter."
+  },
+  {
+   "title": "Pulling to your chest",
+   "text": "Keep your elbows up so your rear shoulders do the work."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your neck long."
+  },
+  {
+   "title": "Rushing",
+   "text": "Pause for a moment at your face."
+  },
+  {
+   "title": "Short reps",
+   "text": "Start with long arms each time."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Face pull, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/face-pull"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

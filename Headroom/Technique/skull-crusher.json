@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Bend your elbows"
+  },
+  {
+   "at": 2.0,
+   "text": "Bar just behind your head"
+  },
+  {
+   "at": 2.2,
+   "text": "Straighten your arms"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie on a bench and hold the bar over your shoulders, hands about shoulder width."
+  },
+  {
+   "title": "Tilt",
+   "text": "Let your arms lean back a little toward your head."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend only your elbows and bring the bar down past your forehead."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop just behind the top of your head, where you feel your triceps stretch."
+  },
+  {
+   "title": "Press",
+   "text": "Straighten your arms along the same path."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows flaring out",
+   "text": "A little is fine. If they go wide, go lighter."
+  },
+  {
+   "title": "Turning it into a press",
+   "text": "Keep your upper arms still."
+  },
+  {
+   "title": "Lowering to your nose",
+   "text": "Going just behind your head gives a better stretch and is safer."
+  },
+  {
+   "title": "Too heavy",
+   "text": "This lift is hard on the elbows. Choose a weight you can do 8 or more times."
+  },
+  {
+   "title": "Straight bar hurting your wrists",
+   "text": "Use an EZ bar or dumbbells."
+  }
+ ],
+ "note": "Use a light enough weight that you never have to rush the bar past your face.",
+ "sources": [
+  {
+   "title": "Skull crusher guide, BarBend",
+   "url": "https://barbend.com/skull-crushers/"
+  },
+  {
+   "title": "Arm position and triceps growth, Sci-Sport",
+   "url": "https://sci-sport.com/en/triceps-hypertrophy-impact-of-arm-position/"
+  }
+ ]
+}

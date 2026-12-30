@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Grip",
+   "text": "Hold the dumbbells with your palms facing each other, like a hammer."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them next to your ribs."
+  },
+  {
+   "title": "Curl",
+   "text": "Bend your elbows and bring the weight up without moving your body."
+  },
+  {
+   "title": "Top",
+   "text": "Stop when your biceps are fully squeezed."
+  },
+  {
+   "title": "Lower",
+   "text": "Take about two seconds and straighten your arms fully."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Swinging your body",
+   "text": "Stand still. If you need a swing, go lighter."
+  },
+  {
+   "title": "Elbows moving forward",
+   "text": "Keep them beside your ribs."
+  },
+  {
+   "title": "Turning your palms up",
+   "text": "Keep your palms facing each other the whole time."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulders down."
+  },
+  {
+   "title": "Not straightening your arms",
+   "text": "Go all the way down on each rep."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hammer curl, ACE",
+   "url": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl"
+  },
+  {
+   "title": "Curl mistakes, Built With Science",
+   "url": "https://builtwithscience.com/fitness-tips/fix-bicep-curls-mistakes"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

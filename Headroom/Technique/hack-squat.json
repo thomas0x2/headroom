@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Sit down slowly"
+  },
+  {
+   "at": 2.0,
+   "text": "Thighs level with the plate"
+  },
+  {
+   "at": 2.2,
+   "text": "Push the plate away"
+  },
+  {
+   "at": 3.2,
+   "text": "Knees almost straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Put your back flat on the pad and your shoulders under the pads."
+  },
+  {
+   "title": "Feet",
+   "text": "Place them about hip to shoulder width, in the middle of the plate."
+  },
+  {
+   "title": "Lower",
+   "text": "Unlock the machine and bend your knees slowly."
+  },
+  {
+   "title": "Bottom",
+   "text": "Go down until your thighs are at least level with the foot plate, if your knees feel fine."
+  },
+  {
+   "title": "Press",
+   "text": "Push through your whole foot and stop just before your knees lock."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Heels lifting",
+   "text": "Move your feet up a little on the plate."
+  },
+  {
+   "title": "Lower back leaving the pad",
+   "text": "Stop slightly higher and tighten your belly."
+  },
+  {
+   "title": "Bouncing at the bottom",
+   "text": "Pause for a moment, then push."
+  },
+  {
+   "title": "Knees falling inward",
+   "text": "Keep them over your toes."
+  },
+  {
+   "title": "Too heavy, too shallow",
+   "text": "Take weight off and go deeper."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hack squat guide, Breaking Muscle",
+   "url": "https://breakingmuscle.com/hack-squat/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

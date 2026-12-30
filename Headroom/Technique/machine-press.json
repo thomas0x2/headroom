@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Press forward"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms almost straight"
+  },
+  {
+   "at": 1.3,
+   "text": "Come back slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Stretch your chest"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so the handles line up with the middle of your chest. Put your feet flat on the floor."
+  },
+  {
+   "title": "Shoulders",
+   "text": "Pull your shoulders back and down against the pad."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them about 45° or a little more from your body, just below shoulder height."
+  },
+  {
+   "title": "Press",
+   "text": "Push the handles forward until your arms are almost straight."
+  },
+  {
+   "title": "Return",
+   "text": "Let the handles come back slowly until you feel your chest stretch."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Seat too low or too high",
+   "text": "If the handles are at your neck or belly, change the seat before you start."
+  },
+  {
+   "title": "Shoulders coming off the pad",
+   "text": "Keep them back while you press. Only your arms move."
+  },
+  {
+   "title": "Short reps",
+   "text": "Let the handles come all the way back, as far as your shoulders feel fine."
+  },
+  {
+   "title": "Elbows level with your shoulders",
+   "text": "Drop them a little. It is easier on the shoulder joint."
+  },
+  {
+   "title": "Letting the weight slam",
+   "text": "Control the way back and keep the stack from touching down hard."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Chest press machine, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/chest-press-machine"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

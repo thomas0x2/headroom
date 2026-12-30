@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower to your upper chest"
+  },
+  {
+   "at": 2.0,
+   "text": "Touch lightly"
+  },
+  {
+   "at": 2.2,
+   "text": "Press up"
+  },
+  {
+   "at": 3.2,
+   "text": "Bar over your shoulders"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the bench to about 30°. Lie back with your eyes under the bar and your feet flat."
+  },
+  {
+   "title": "Grip",
+   "text": "Hold the bar about one and a half times your shoulder width."
+  },
+  {
+   "title": "Shoulders",
+   "text": "Squeeze your shoulder blades back and down."
+  },
+  {
+   "title": "Lower",
+   "text": "Bring the bar down slowly to your upper chest, a little below your collarbones."
+  },
+  {
+   "title": "Press",
+   "text": "Press up until the bar is over your shoulders with straight arms."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bench too steep",
+   "text": "At 45° and above, your front shoulders do more of the work. Stay near 30°."
+  },
+  {
+   "title": "Elbows straight out to the sides",
+   "text": "Bring them in a little so your forearms are upright."
+  },
+  {
+   "title": "Touching too low",
+   "text": "Aim for the upper chest, not the bottom of it."
+  },
+  {
+   "title": "Bouncing off your chest",
+   "text": "Touch lightly, then press."
+  },
+  {
+   "title": "Shoulders rolling forward",
+   "text": "Keep your shoulder blades on the bench."
+  }
+ ],
+ "note": "Training alone? Use a rack with safety bars.",
+ "sources": [
+  {
+   "title": "Bench angle and chest activity",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505"
+  },
+  {
+   "title": "Incline press mistakes, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/incline-bench-press-mistakes"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull your elbows down"
+  },
+  {
+   "at": 1.0,
+   "text": "Chin over the bar"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Grip",
+   "text": "Hold the bar a little wider than your shoulders, palms facing away."
+  },
+  {
+   "title": "Hang",
+   "text": "Let your arms get long and tighten your belly."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull your shoulders down first, then drive your elbows toward your back pockets."
+  },
+  {
+   "title": "Top",
+   "text": "Bring your chin over the bar and your chest toward it."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your arms are long again."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Swinging or kicking",
+   "text": "Cross your feet behind you and start each rep from a still hang."
+  },
+  {
+   "title": "Not going all the way down",
+   "text": "Get your arms long on every rep."
+  },
+  {
+   "title": "Very wide grip",
+   "text": "In one study, wide pull-ups put the shoulder in a riskier position. Just outside your shoulders is enough."
+  },
+  {
+   "title": "Dropping down",
+   "text": "Lowering builds muscle too. Take about two seconds."
+  },
+  {
+   "title": "Pulling with your arms only",
+   "text": "Think of moving your elbows, not your hands."
+  }
+ ],
+ "note": "Can't do 6 clean reps yet? Use an assisted machine or the lat pulldown.",
+ "sources": [
+  {
+   "title": "Shoulder blade movement in pull-ups",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4916995"
+  },
+  {
+   "title": "Pull-up guide, BarBend",
+   "url": "https://barbend.com/pull-up-guide/"
+  },
+  {
+   "title": "Pull-up mistakes, BOXROX",
+   "url": "https://www.boxrox.com/9-pull-up-mistakes-and-how-to-fix-them/"
+  }
+ ]
+}

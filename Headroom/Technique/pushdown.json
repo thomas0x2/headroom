@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push down"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms straight"
+  },
+  {
+   "at": 1.3,
+   "text": "Let it up slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hands at chest height"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley high and hold the bar or rope. Step back a little."
+  },
+  {
+   "title": "Stance",
+   "text": "Lean forward slightly with soft knees and a tight belly."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep your upper arms by your sides. Only your forearms move."
+  },
+  {
+   "title": "Push",
+   "text": "Push down until your arms are straight."
+  },
+  {
+   "title": "Return",
+   "text": "Let your hands come up slowly to chest height or a bit higher."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows moving forward and back",
+   "text": "Keep them still next to your body."
+  },
+  {
+   "title": "Leaning on the weight",
+   "text": "If you push with your body, go lighter."
+  },
+  {
+   "title": "Stopping before your arms are straight",
+   "text": "Finish each rep."
+  },
+  {
+   "title": "Hands only coming halfway up",
+   "text": "Let your elbows bend past 90°."
+  },
+  {
+   "title": "Elbows flaring out",
+   "text": "Keep them pointing back."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Triceps pushdown guide, BarBend",
+   "url": "https://barbend.com/triceps-pushdown/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

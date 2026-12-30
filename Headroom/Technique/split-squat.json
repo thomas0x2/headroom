@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower straight down"
+  },
+  {
+   "at": 2.0,
+   "text": "Front thigh level"
+  },
+  {
+   "at": 2.2,
+   "text": "Push through your front foot"
+  },
+  {
+   "at": 3.2,
+   "text": "Stand tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Stand in front of a bench and rest the top of your back foot on it."
+  },
+  {
+   "title": "Front foot",
+   "text": "Step far enough forward that your front heel stays down."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your front knee and go down. Lean your chest forward a little."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop when your front thigh is about level with the floor."
+  },
+  {
+   "title": "Up",
+   "text": "Push through your front foot. Your back leg only helps you balance."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Front foot too close",
+   "text": "Your heel lifts. Step further forward."
+  },
+  {
+   "title": "Knee falling inward",
+   "text": "Keep it over your toes."
+  },
+  {
+   "title": "Pushing with the back leg",
+   "text": "Put your weight on your front foot."
+  },
+  {
+   "title": "Not deep enough",
+   "text": "Go lighter until your thigh gets level."
+  },
+  {
+   "title": "Losing balance",
+   "text": "Place your feet hip-width apart, not on one line, or hold on to something."
+  }
+ ],
+ "note": "Do all reps on one leg, then switch. Start with your weaker leg.",
+ "sources": [
+  {
+   "title": "Bulgarian split squat and back squat compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8136570"
+  },
+  {
+   "title": "Bulgarian split squat, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/bulgarian-split-squat"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl your heels up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Knees almost straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Lie face down with your knees just past the edge of the pad, in line with the machine's turning point."
+  },
+  {
+   "title": "Roller",
+   "text": "Set it just above your heels."
+  },
+  {
+   "title": "Hips",
+   "text": "Press your hips into the pad and hold the handles."
+  },
+  {
+   "title": "Curl",
+   "text": "Bring your heels toward your glutes as far as you can."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your knees are almost straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips lifting",
+   "text": "Press them down. If they still lift, go lighter."
+  },
+  {
+   "title": "Jerking the weight",
+   "text": "Start each rep smoothly."
+  },
+  {
+   "title": "Short reps",
+   "text": "Curl past 90° and come almost all the way back."
+  },
+  {
+   "title": "Dropping the weight",
+   "text": "Take about two seconds on the way down. If you can't slow it, go lighter."
+  },
+  {
+   "title": "Knees in the wrong place",
+   "text": "Line them up with the machine's turning point."
+  }
+ ],
+ "note": "This shows the lying machine. If your gym has a seated one, use it: in a 12-week study it grew the hamstrings more (14% against 9%).",
+ "sources": [
+  {
+   "title": "Seated and lying leg curl compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179"
+  },
+  {
+   "title": "Lying leg curl, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl"
+  }
+ ]
+}

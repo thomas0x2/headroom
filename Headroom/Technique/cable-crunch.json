@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl your ribs to your hips"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Uncurl slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Back long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Kneel facing the cable. Hold the rope beside your head."
+  },
+  {
+   "title": "Hips",
+   "text": "Set them still above your knees. They stay there."
+  },
+  {
+   "title": "Crunch",
+   "text": "Round your back and bring your ribs toward your hips."
+  },
+  {
+   "title": "Bottom",
+   "text": "Pause and squeeze your belly."
+  },
+  {
+   "title": "Return",
+   "text": "Uncurl slowly until your back is long again."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Sitting back on your heels",
+   "text": "Your hips stay still. Only your back curls."
+  },
+  {
+   "title": "Pulling with your arms",
+   "text": "Keep your hands beside your head."
+  },
+  {
+   "title": "Bending with a flat back",
+   "text": "That works your hips. Round your back on purpose."
+  },
+  {
+   "title": "Letting the weight pull you up",
+   "text": "Take about two seconds."
+  },
+  {
+   "title": "Too heavy",
+   "text": "If you feel it in your lower back or hips, go lighter."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Cable crunch, Coach",
+   "url": "https://coachweb.com/fitness/abs-exercises/cable-crunch"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

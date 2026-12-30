@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Drive your elbows back"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades together"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set a bench to about 45° and lie on it with your chest. Put your feet firmly on the floor."
+  },
+  {
+   "title": "Start",
+   "text": "Let your arms hang long under you."
+  },
+  {
+   "title": "Pull",
+   "text": "Drive your elbows back until your hands are beside your ribs."
+  },
+  {
+   "title": "Top",
+   "text": "Squeeze your shoulder blades together, with your chest still on the pad."
+  },
+  {
+   "title": "Lower",
+   "text": "Let the weight down slowly until your arms are long."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Chest coming off the pad",
+   "text": "Keep it on. That is what takes the work off your lower back."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulders away from your ears."
+  },
+  {
+   "title": "Jerking the first part",
+   "text": "Start each rep smoothly from a full hang."
+  },
+  {
+   "title": "Not letting your arms get long",
+   "text": "The stretch at the bottom is part of the rep."
+  },
+  {
+   "title": "Always the same elbow angle",
+   "text": "Close to your body works your lats more. Wider works your upper back and rear shoulders more."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Chest-supported row guide, BarBend",
+   "url": "https://barbend.com/chest-supported-row/"
+  },
+  {
+   "title": "Rowing guide, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/rowing/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

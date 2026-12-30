@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push the floor away"
+  },
+  {
+   "at": 1.0,
+   "text": "Stand tall"
+  },
+  {
+   "at": 1.3,
+   "text": "Hips back, then bend your knees"
+  },
+  {
+   "at": 3.3,
+   "text": "Bar on the floor"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Feet",
+   "text": "Stand with the bar over the middle of your feet, close to your shins."
+  },
+  {
+   "title": "Grip",
+   "text": "Bend down and hold the bar just outside your legs."
+  },
+  {
+   "title": "Set your back",
+   "text": "Bring your shins to the bar, lift your chest and make your back flat. Your shoulders are higher than your hips."
+  },
+  {
+   "title": "Pull",
+   "text": "Take a breath and hold it. Pull the bar tight, then push the floor away. Keep the bar close to your legs."
+  },
+  {
+   "title": "Top and down",
+   "text": "Stand tall without leaning back. Then push your hips back and lower the bar along your legs."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Rounding your lower back",
+   "text": "Lift your chest before you pull. If it still rounds, go lighter."
+  },
+  {
+   "title": "Hips shooting up first",
+   "text": "Push with your legs so hips and shoulders rise together."
+  },
+  {
+   "title": "Squatting too low",
+   "text": "If your hips are very low, the bar has to go around your knees. Start with your hips higher."
+  },
+  {
+   "title": "Bar away from your body",
+   "text": "Keep it almost touching your legs."
+  },
+  {
+   "title": "Jerking the bar",
+   "text": "Take up the slack first, then pull."
+  }
+ ],
+ "note": "Stop the set when you can't keep your back flat.",
+ "sources": [
+  {
+   "title": "Conventional and Romanian deadlift compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323186"
+  },
+  {
+   "title": "Deadlift mistakes, BarBend",
+   "url": "https://barbend.com/deadlift-mistakes/"
+  }
+ ]
+}

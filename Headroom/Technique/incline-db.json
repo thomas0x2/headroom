@@ -1,0 +1,82 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower beside your upper chest"
+  },
+  {
+   "at": 2.0,
+   "text": "Feel the stretch"
+  },
+  {
+   "at": 2.2,
+   "text": "Press up and slightly in"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight, over your shoulders"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the bench to about 30°. Sit back with a dumbbell on each thigh, then lie down and bring them to your shoulders."
+  },
+  {
+   "title": "Shoulders",
+   "text": "Squeeze your shoulder blades back and down into the bench. Keep them there for the whole set."
+  },
+  {
+   "title": "Lower",
+   "text": "Bring the dumbbells down beside your upper chest. Keep your elbows about 45 to 60° from your body."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop when you feel a good stretch in your chest. Your forearms should be upright."
+  },
+  {
+   "title": "Press",
+   "text": "Press up until your arms are straight over your shoulders. The dumbbells don't need to touch."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bench too steep",
+   "text": "At 45° and above, the front of your shoulders takes over. Stay near 30°."
+  },
+  {
+   "title": "Elbows straight out to the sides",
+   "text": "Bring them in toward your body a little."
+  },
+  {
+   "title": "Forearms tipping inward",
+   "text": "Keep each dumbbell right above its elbow. If you can't, go lighter."
+  },
+  {
+   "title": "Shoulders rolling forward at the top",
+   "text": "Straighten your arms but keep your shoulder blades on the bench."
+  },
+  {
+   "title": "Stopping halfway down",
+   "text": "The stretch at the bottom matters for growth. Use a weight you can lower fully."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Bench angle and chest activity",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7579505"
+  },
+  {
+   "title": "Incline press mistakes, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/incline-bench-press-mistakes"
+  },
+  {
+   "title": "Dumbbell press mistakes, Built With Science",
+   "url": "https://builtwithscience.com/fitness-tips/dumbbell-bench-press-mistakes/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

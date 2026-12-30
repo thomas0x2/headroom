@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Press up and slightly in"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms straight"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hands by your ears"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the bench almost upright, one notch back. Sit with your back against the pad."
+  },
+  {
+   "title": "Start",
+   "text": "Bring the dumbbells to shoulder height, elbows a bit in front of your body."
+  },
+  {
+   "title": "Press",
+   "text": "Press up and slightly in until your hands are over your shoulders."
+  },
+  {
+   "title": "Top",
+   "text": "Finish with straight arms."
+  },
+  {
+   "title": "Lower",
+   "text": "Come down slowly until the dumbbells are beside your chin or ears."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Sliding down and leaning back",
+   "text": "It turns into a chest press. Sit tall against the pad."
+  },
+  {
+   "title": "Elbows straight out to the sides",
+   "text": "Bring them forward a little, about 30 to 45°."
+  },
+  {
+   "title": "Short reps",
+   "text": "Come down to at least ear height."
+  },
+  {
+   "title": "Banging the dumbbells together",
+   "text": "They don't need to touch."
+  },
+  {
+   "title": "Dropping heavy dumbbells",
+   "text": "Bring them to your thighs first."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Dumbbell shoulder press guide, BarBend",
+   "url": "https://barbend.com/dumbbell-shoulder-press/"
+  },
+  {
+   "title": "Overhead presses compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811"
+  }
+ ]
+}
