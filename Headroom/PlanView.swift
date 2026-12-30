@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PlanView: View {
     @Environment(Store.self) private var store
+    @State private var shown: Exercise?
 
     var body: some View {
         NavigationStack {
@@ -16,18 +17,27 @@ struct PlanView: View {
                             .foregroundStyle(Color.steel)
                             .listRowBackground(Color.clear).listRowInsets(.init(top: 0, leading: 4, bottom: 0, trailing: 4))
                     }
+                    Section {
+                        NavigationLink { PlansView() } label: { LabeledContent("My plans", value: data.currentPlan.name) }
+                        NavigationLink("Get a suggested plan") { SuggestionView() }
+                        NavigationLink("Exercise library") { ExerciseLibraryView() }
+                    }
+                    .listRowBackground(Color.surface)
                     ForEach(data.plan.days) { day in
                         let count = sets[day.id]?.values.reduce(0, +) ?? 0
                         Section {
                             ForEach(day.exerciseIDs, id: \.self) { id in
-                                HStack {
-                                    Text(ExerciseLibrary[id]?.name ?? id)
-                                    Spacer()
-                                    Text("\(sets[day.id]?[id] ?? 0)").font(.figure).foregroundStyle(Color.steel)
-                                        .accessibilityLabel(setCount(Double(sets[day.id]?[id] ?? 0)))
+                                Button { shown = ExerciseLibrary[id] } label: {
+                                    HStack {
+                                        Text(ExerciseLibrary[id]?.name ?? id)
+                                        Spacer()
+                                        Text("\(sets[day.id]?[id] ?? 0)").font(.figure).foregroundStyle(Color.steel)
+                                            .accessibilityLabel(setCount(Double(sets[day.id]?[id] ?? 0)))
+                                    }
                                 }
+                                .accessibilityHint("Shows how to do it")
                             }
-                            NavigationLink("Edit day") { DayEditor(dayID: day.id) }.foregroundStyle(Color.plateBlue)
+                            NavigationLink("Edit day") { DayEditor(planID: data.currentPlan.id, dayID: day.id) }.foregroundStyle(Color.plateBlue)
                         } header: {
                             HStack(alignment: .firstTextBaseline) {
                                 Text(day.name).font(.sectionTitle).foregroundStyle(Color.ink)
@@ -50,100 +60,12 @@ struct PlanView: View {
             .scrollContentBackground(.hidden)
             .background(Color.chalk)
             .navigationTitle("Plan")
+            .sheet(item: $shown) { ExerciseSheet(exercise: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink { SettingsView() } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
                 }
             }
-        }
-    }
-}
-
-struct DayEditor: View {
-    @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
-    let dayID: UUID
-    @State private var adding = false
-    @State private var deleting = false
-
-    private func editDay(_ change: (inout TrainingDay) -> Void) {
-        store.edit { data in
-            guard let i = data.plan.days.firstIndex(where: { $0.id == dayID }) else { return }
-            change(&data.plan.days[i])
-        }
-    }
-
-    var body: some View {
-        if let day = store.data?.plan.days.first(where: { $0.id == dayID }) {
-            List {
-                Section("Name") {
-                    TextField("Name", text: Binding(get: { day.name }, set: { name in editDay { $0.name = name } }))
-                }
-                Section {
-                    ForEach(day.exerciseIDs, id: \.self) { Text(ExerciseLibrary[$0]?.name ?? $0) }
-                        .onMove { from, to in editDay { $0.exerciseIDs.move(fromOffsets: from, toOffset: to) } }
-                        .onDelete { offsets in editDay { $0.exerciseIDs.remove(atOffsets: offsets) } }
-                    Button("Add exercise") { adding = true }
-                } header: { Text("Exercises") } footer: {
-                    Text("Put the most important lifts first. Headroom works out the sets.")
-                }
-                Section {
-                    if store.data?.plan.nextDay?.id != dayID {
-                        Button("Do this day next") {
-                            store.edit { data in
-                                if let i = data.plan.days.firstIndex(where: { $0.id == dayID }) { data.plan.nextDayIndex = i }
-                            }
-                        }
-                    }
-                    Button("Delete day", role: .destructive) { deleting = true }
-                }
-            }
-            .navigationTitle(day.name)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { EditButton() }
-            .sheet(isPresented: $adding) {
-                ExercisePicker(excluded: Set(day.exerciseIDs)) { id in editDay { $0.exerciseIDs.append(id) } }
-            }
-            .confirmationDialog("Delete \(day.name)?", isPresented: $deleting, titleVisibility: .visible) {
-                Button("Delete day", role: .destructive) {
-                    dismiss()
-                    store.edit { data in
-                        let next = data.plan.nextDay?.id
-                        data.plan.days.removeAll { $0.id == dayID }
-                        data.plan.nextDayIndex = data.plan.days.firstIndex { $0.id == next } ?? 0
-                    }
-                }
-            } message: { Text("Workouts you already logged are kept.") }
-        }
-    }
-}
-
-struct ExercisePicker: View {
-    @Environment(\.dismiss) private var dismiss
-    let excluded: Set<String>
-    let pick: (String) -> Void
-    @State private var search = ""
-
-    var body: some View {
-        NavigationStack {
-            List {
-                ForEach(Muscle.allCases) { muscle in
-                    let matches = ExerciseLibrary.all.filter {
-                        $0.primary.first == muscle && !excluded.contains($0.id) && (search.isEmpty || $0.name.localizedCaseInsensitiveContains(search))
-                    }
-                    if !matches.isEmpty {
-                        Section(muscle.name) {
-                            ForEach(matches) { exercise in
-                                Button(exercise.name) { pick(exercise.id); dismiss() }.foregroundStyle(Color.ink)
-                            }
-                        }
-                    }
-                }
-            }
-            .searchable(text: $search, prompt: "Search exercises")
-            .navigationTitle("Add exercise")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
     }
 }
@@ -167,6 +89,9 @@ struct SettingsView: View {
                 Section {
                     Stepper("Up to \(profile.maxSetsPerSession) sets", value: bind(profile, \.maxSetsPerSession), in: 10...40, step: 2)
                 } header: { Text("Workout length") } footer: { Text("A set with rest takes about 3 minutes, so \(profile.maxSetsPerSession) sets is about \(profile.maxSetsPerSession * 3) minutes.") }
+                Section {
+                    EquipmentToggles(selection: bind(profile, \.equipment))
+                } header: { Text("Equipment") } footer: { Text("Used to suggest plans and swaps. Your current plan doesn't change.") }
                 Section {
                     if let url = store.exportFile() { ShareLink("Export training log", item: url) }
                 } footer: { Text("Your log is stored only on this phone. Export it to keep a copy.") }

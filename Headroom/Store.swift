@@ -53,7 +53,10 @@ final class Store {
     func setUp(profile: Profile, daysPerWeek: Int) {
         let empty = AppData(profile: profile, plan: PlanState(days: [], weekStart: now))
         let start = RecoveryModel.limits(for: empty, now: now)
-        data = AppData(profile: profile, plan: Planner.newPlan(days: StarterPlan.days(perWeek: daysPerWeek), profile: profile, limits: start, now: now))
+        data = AppData(profile: profile, plan: Planner.newPlan(days: [], profile: profile, limits: start, now: now))
+        let plan = PlanSuggester.suggest(daysPerWeek: daysPerWeek, equipment: profile.equipment)
+        data!.addPlan(plan)
+        data!.follow(plan.id)
         save()
         refresh()
     }
@@ -92,6 +95,12 @@ final class Store {
     var setPlan: SetPlan {
         guard let data else { return [:] }
         return Planner.setPlan(for: data.plan, maxSetsPerSession: data.profile.maxSetsPerSession, limits: limits)
+    }
+
+    /// Sets for each exercise if the lifter followed these days now.
+    func sets(for days: [TrainingDay]) -> SetPlan {
+        guard let data else { return [:] }
+        return Planner.setPlan(for: days, data: data, limits: limits)
     }
 
     func start(_ day: TrainingDay, checkIn: CheckIn) {
@@ -164,18 +173,16 @@ final class Store {
         RestAlert.cancel()
     }
 
-    func swap(_ logID: UUID, to exercise: Exercise) {
-        guard let data else { return }
-        let load = Prescriber.load(for: exercise, data: data, checkIn: data.active?.checkIn, now: now)
+    /// Swaps an exercise in this workout, and in the plan too if the lifter wants the change to last.
+    func swap(_ log: ExerciseLog, to exercise: Exercise, inPlanToo: Bool) {
         edit(refreshing: false) { data in
-            guard let i = data.active?.exercises.firstIndex(where: { $0.id == logID }) else { return }
-            data.active!.exercises[i].exerciseID = exercise.id
-            data.active!.exercises[i].note = nil
-            for s in data.active!.exercises[i].sets.indices {
-                data.active!.exercises[i].sets[s].weightKg = load.weightKg
-                data.active!.exercises[i].sets[s].reps = load.reps
-            }
+            data.swapInWorkout(log.id, to: exercise, now: now)
+            if inPlanToo { data.replaceInPlan(log.exerciseID, with: exercise.id, dayID: data.active?.dayID) }
         }
+    }
+
+    func addToWorkout(_ exercise: Exercise) {
+        edit(refreshing: false) { $0.addToWorkout(exercise, limits: limits, now: now) }
     }
 
     func finishWorkout() {

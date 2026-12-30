@@ -7,6 +7,15 @@ A lift tracker for iPhone (iOS 18 or later) that plans training for muscle size 
 - `whoop-server`: optional WHOOP sign-in. See `docs/whoop.md`.
 - `tools/snapshot.sh <folder>`: saves a picture of each screen without the simulator.
 
+## Exercises and plans
+
+The library has 71 exercises, listed in `Library.swift` with the muscles, equipment and rep range of each. Lifters can keep several plans, build their own, or get one suggested for their days and equipment. Weekly set targets and limits belong to the lifter's muscles, not to a plan, so they carry over when the plan or an exercise changes.
+
+To add technique for an exercise, put these files in `Headroom/Technique`, named after its ID in `Library.swift`. No code changes are needed, and the tests check the files.
+
+- `bench-side.mp4` and `bench-front.mp4`: one repetition that loops, 4:3, without sound. One view is enough.
+- `bench.json`: steps, common mistakes and sources, and cues with the second at which each one shows.
+
 ## How the plan works
 
 - **Weight**: reps go up until every set reaches the top of the range, then weight goes up one step. Missing the bottom of the range lowers it.

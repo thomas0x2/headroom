@@ -5,6 +5,7 @@ struct WorkoutView: View {
     @Environment(Store.self) private var store
     @State private var finishing = false
     @State private var discarding = false
+    @State private var adding = false
     @FocusState private var focus: UUID?
 
     var body: some View {
@@ -21,6 +22,11 @@ struct WorkoutView: View {
                                 ExerciseCard(log: log, exercise: exercise, unit: store.unit, focus: $focus)
                             }
                         }
+                        Button("Add exercise", systemImage: "plus") { adding = true }
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .sheet(isPresented: $adding) {
+                                ExercisePicker(title: "Add exercise", excluded: Set(session.exercises.map(\.exerciseID))) { store.addToWorkout($0) }
+                            }
                         Button("Discard workout", role: .destructive) { discarding = true }
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .confirmationDialog("Discard this workout?", isPresented: $discarding, titleVisibility: .visible) {
@@ -105,6 +111,10 @@ struct ExerciseCard: View {
     let exercise: Exercise
     let unit: WeightUnit
     var focus: FocusState<UUID?>.Binding
+    @State private var swapping = false
+    @State private var swapInPlan = false
+    @State private var showingTechnique = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     private var isFirstTime: Bool {
         !exercise.usesBodyweight && !log.sets.contains(where: \.isDone)
@@ -113,36 +123,29 @@ struct ExerciseCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(exercise.name).font(.title3.weight(.semibold))
-                Spacer()
-                Menu {
-                    let used = Set(store.data?.active?.exercises.map(\.exerciseID) ?? [])
-                    if !log.sets.contains(where: \.isDone) {
-                        Menu("Swap for") {
-                            ForEach(ExerciseLibrary.all.filter { !used.contains($0.id) && !Set($0.primary).isDisjoint(with: exercise.primary) }) { other in
-                                Button(other.name) { store.swap(log.id, to: other) }
+            let header = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+            header {
+                if let clip = TechniqueFiles.clips(for: exercise.id).first {
+                    Button { showingTechnique = true } label: {
+                        ClipThumbnail(url: clip.url).frame(width: 128, height: 96)
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: "info.circle.fill").symbolRenderingMode(.palette)
+                                    .foregroundStyle(Color.onBlue, Color.plateBlue).padding(5)
                             }
-                        }
+                            .contentShape(.rect)
                     }
-                    Button("Add a set") {
-                        store.edit(refreshing: false) { data in
-                            guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }), let last = log.sets.last else { return }
-                            data.active!.exercises[i].sets.append(SetLog(weightKg: last.weightKg, reps: last.reps, rir: last.rir))
-                        }
-                    }
-                    if log.sets.count > 1, log.sets.last?.isDone == false {
-                        Button("Remove last set", role: .destructive) {
-                            store.edit(refreshing: false) { data in
-                                guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }) else { return }
-                                data.active!.exercises[i].sets.removeLast()
-                            }
-                        }
-                    }
-                } label: {
-                    Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(.rect)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Technique for \(exercise.name)")
                 }
-                .accessibilityLabel("Options for \(exercise.name)")
+                HStack(alignment: .top) {
+                    Text(exercise.name).font(.title3.weight(.semibold)).padding(.top, 9)
+                    Spacer()
+                    if TechniqueFiles.clips(for: exercise.id).isEmpty {
+                        Button { showingTechnique = true } label: { Image(systemName: "info.circle").frame(width: 44, height: 44).contentShape(.rect) }
+                            .accessibilityLabel("About \(exercise.name)")
+                    }
+                    options
+                }
             }
             if let note = log.note { Text(note).font(.footnote).foregroundStyle(Color.plateBlue) }
             if isFirstTime {
@@ -165,6 +168,41 @@ struct ExerciseCard: View {
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 8)
         .background(Color.surface, in: .rect(cornerRadius: 14))
+        .sheet(isPresented: $showingTechnique) { ExerciseSheet(exercise: exercise) }
+        .sheet(isPresented: $swapping) {
+            let session = store.data?.active
+            let isInPlan = store.data?.plan.days.first { $0.id == session?.dayID }?.exerciseIDs.contains(exercise.id) == true
+            ExercisePicker(title: "Swap \(exercise.name)", excluded: Set(session?.exercises.map(\.exerciseID) ?? []), replacing: exercise,
+                           alsoInPlan: isInPlan ? $swapInPlan : nil) { store.swap(log, to: $0, inPlanToo: isInPlan && swapInPlan) }
+        }
+    }
+
+    private var hasDoneSets: Bool { log.sets.contains(where: \.isDone) }
+
+    private var options: some View {
+        Menu {
+            if !hasDoneSets { Button("Swap exercise", systemImage: "arrow.left.arrow.right") { swapInPlan = false; swapping = true } }
+            Button("Add a set") {
+                store.edit(refreshing: false) { data in
+                    guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }), let last = log.sets.last else { return }
+                    data.active!.exercises[i].sets.append(SetLog(weightKg: last.weightKg, reps: last.reps, rir: last.rir))
+                }
+            }
+            if log.sets.count > 1, log.sets.last?.isDone == false {
+                Button("Remove last set", role: .destructive) {
+                    store.edit(refreshing: false) { data in
+                        guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }) else { return }
+                        data.active!.exercises[i].sets.removeLast()
+                    }
+                }
+            }
+            if !hasDoneSets, (store.data?.active?.exercises.count ?? 0) > 1 {
+                Button("Remove exercise", role: .destructive) { store.edit(refreshing: false) { $0.removeFromWorkout(log.id) } }
+            }
+        } label: {
+            Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(.rect)
+        }
+        .accessibilityLabel("Options for \(exercise.name)")
     }
 }
 

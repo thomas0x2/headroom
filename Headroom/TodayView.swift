@@ -4,6 +4,7 @@ import SwiftUI
 struct TodayView: View {
     @Environment(Store.self) private var store
     @State private var checkingIn: TrainingDay?
+    @State private var shown: Exercise?
 
     var body: some View {
         NavigationStack {
@@ -18,6 +19,7 @@ struct TodayView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .sheet(item: $checkingIn) { CheckInView(day: $0) }
+        .sheet(item: $shown) { ExerciseSheet(exercise: $0) }
     }
 
     private func content(data: AppData, day: TrainingDay) -> some View {
@@ -49,7 +51,9 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Exercises").font(.sectionTitle).padding(.bottom, 8)
                     ForEach(items) { item in
-                        PrescriptionRow(item: item, unit: data.profile.unit)
+                        Button { shown = item.exercise } label: { PrescriptionRow(item: item, unit: data.profile.unit).contentShape(.rect) }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Shows how to do it")
                         if item.id != items.last?.id { Divider() }
                     }
                 }
