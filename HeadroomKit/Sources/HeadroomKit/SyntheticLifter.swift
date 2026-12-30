@@ -3,6 +3,8 @@ import Foundation
 /// A made-up lifter with a known recovery limit, used to test the model and to fill the demo.
 public struct SyntheticLifter {
     public var trueLimits: [Muscle: Double]
+    /// Reps they really have left beyond what they feel.
+    var guessError = 0
     var random: SeededRandom
     var strength: [String: Double] = [:]
     var timesDone: [String: Double] = [:]
@@ -65,8 +67,13 @@ public struct SyntheticLifter {
                 let weight = set.weightKg ?? exercise.rounded(max / (1 + Double(exercise.repLow + 3) / 30), unit: data.profile.unit)
                 let possible = Swift.max(1, Int((30 * (max / (weight + own) - 1)).rounded()))
                 set.weightKg = weight
-                set.reps = min(exercise.repHigh, Swift.max(1, possible - set.rir))
-                set.rir = min(4, possible - set.reps)
+                if set.isTestSet {
+                    set.reps = possible
+                    set.feltTwoLeftAt = possible - 2 - guessError
+                } else {
+                    set.reps = min(exercise.repHigh, Swift.max(1, possible - set.rir - guessError))
+                    set.rir = min(4, Swift.max(0, possible - set.reps - guessError))
+                }
                 set.isDone = true
                 session.exercises[i].sets[j] = set
             }

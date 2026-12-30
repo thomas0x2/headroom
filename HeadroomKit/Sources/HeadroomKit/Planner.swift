@@ -8,7 +8,6 @@ public enum Planner {
     public static let maxMuscleSetsPerSession = 10.0
     public static let minimumTarget = 4
     public static let maintenanceTarget = 6
-    static let longestBlock = 8
     /// New blocks start at this share of the ceiling. The limit is a cap, not a goal.
     static let startingShare = 0.6
 
@@ -82,7 +81,8 @@ public enum Planner {
         }
 
         let strained = overreached.count
-        if data.plan.week >= longestBlock || (strained >= 3 && strained * 2 >= strainByMuscle.count) {
+        // An easy week is for fatigue that has built up. Time alone is no reason for one.
+        if strained >= 3, strained * 2 >= strainByMuscle.count {
             data.plan.phase = .deload
             data.plan.week = 1
             return true
@@ -194,7 +194,10 @@ public struct Prescription: Hashable, Sendable, Identifiable {
     public var id: String { exercise.id }
     public var exercise: Exercise
     public var sets: Int
-    public var rir: Int
+    /// Reps to leave in reserve in each set.
+    public var targets: [Int] = []
+    /// The last set goes to failure, to see how well the lifter judges reps in reserve.
+    public var isTest = false
     /// Nil until the exercise has been logged once.
     public var weightKg: Double?
     public var note: String?
@@ -212,7 +215,6 @@ public enum Prescriber {
             guard let exercise = ExerciseLibrary[id] else { return nil }
             var sets = plan[id] ?? 0
             var note: String?
-            let feelings = exercise.primary.compactMap { checkIn?.soreness[$0] }
             let soreMuscle = exercise.primary.first { checkIn?.soreness[$0] == .stillSore }
             if let soreMuscle, sets > 1 {
                 let cut = max(1, Int((Double(sets) * 0.4).rounded()))
@@ -222,11 +224,10 @@ public enum Prescriber {
                 sets -= 1
                 note = "Low energy: 1 set off"
             }
-            let holdBack = lowEnergy || feelings.contains { $0 != .recovered }
+            let holdBack = AppData.holdsBack(exercise, checkIn: checkIn)
             let weight = nextWeight(for: exercise, sessions: data.sessions, unit: data.profile.unit,
                                     hold: holdBack, deload: deload, now: now)
-            return Prescription(exercise: exercise, sets: sets, rir: deload ? 4 : 2,
-                                weightKg: weight, note: note)
+            return Prescription(exercise: exercise, sets: sets, weightKg: weight, note: note)
         }
 
         // Extra sessions can bring the rolling week over the limit even when the plan itself is under it.
@@ -240,14 +241,27 @@ public enum Prescriber {
                 items[i].note = "\(muscle.name) near its weekly limit: fewer sets"
             }
         }
-        return items.filter { $0.sets > 0 }
+        items.removeAll { $0.sets == 0 }
+
+        let fresh = items.filter { $0.sets > 1 && !AppData.holdsBack($0.exercise, checkIn: checkIn) }.map(\.exercise)
+        let test = Effort.test(among: fresh, data: data, now: now)
+        let correction = Effort.correction(sessions: data.sessions)
+        for i in items.indices {
+            let exercise = items[i].exercise
+            items[i].targets = Effort.targets(for: exercise, sets: items[i].sets, deload: deload,
+                                              holdBack: AppData.holdsBack(exercise, checkIn: checkIn), correction: correction)
+            if exercise.id == test {
+                items[i].isTest = true
+                items[i].targets[items[i].sets - 1] = 0
+            }
+        }
+        return items
     }
 
     /// Weight for an exercise that replaces another one mid-workout.
     public static func weight(for exercise: Exercise, data: AppData, checkIn: CheckIn?, now: Date) -> Double? {
-        let sore = exercise.primary.contains { (checkIn?.soreness[$0] ?? .recovered) != .recovered }
         return nextWeight(for: exercise, sessions: data.sessions, unit: data.profile.unit,
-                          hold: sore || checkIn?.energy == .low, deload: data.plan.phase == .deload, now: now)
+                          hold: AppData.holdsBack(exercise, checkIn: checkIn), deload: data.plan.phase == .deload, now: now)
     }
 
     /// Keeps the weight until every set reaches the top of the rep range, then adds a step.
@@ -262,7 +276,9 @@ public enum Prescriber {
         }.prefix(2))
         guard let (date, weight, top) = lastTwo.first else { return exercise.usesBodyweight ? 0 : nil }
 
-        let rir = Double(top.map(\.rir).reduce(0, +)) / Double(top.count)
+        // Sets that were much harder than asked. Going close to failure on purpose doesn't count.
+        let guessed = top.filter { !$0.isTestSet }
+        let tooHard = guessed.reduce(0) { $0 + $1.target - $1.rir } > guessed.count
         let step = exercise.step(in: unit)
         func lighter(_ factor: Double) -> Double {
             max(0, min(exercise.rounded(weight * factor, unit: unit), weight - step))
@@ -273,7 +289,7 @@ public enum Prescriber {
         // One bad day doesn't either, so it takes two in a row.
         let tooHeavy = lastTwo.allSatisfy { $0.top.filter { $0.reps < exercise.repLow }.count * 2 >= $0.top.count }
         if lastTwo.count == 2, tooHeavy { return lighter(0.95) }
-        if hold || rir < 1 { return weight }
+        if hold || tooHard { return weight }
         return top.allSatisfy { $0.reps >= exercise.repHigh } ? weight + step : weight
     }
 
@@ -283,7 +299,10 @@ public enum Prescriber {
         WorkoutSession(date: now, dayID: day.id, name: day.name, checkIn: checkIn,
                        exercises: prescriptions.map { p in
                            ExerciseLog(exerciseID: p.exercise.id,
-                                       sets: (0..<p.sets).map { _ in SetLog(weightKg: p.weightKg, rir: p.rir) },
+                                       sets: p.targets.enumerated().map { i, target in
+                                           SetLog(weightKg: p.weightKg, rir: target, targetRir: target,
+                                                  isTest: p.isTest && i == p.targets.count - 1 ? true : nil)
+                                       },
                                        note: p.note)
                        },
                        isDeload: data.plan.phase == .deload, bodyweightKg: data.profile.bodyweightKg)

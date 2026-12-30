@@ -12,10 +12,11 @@ public enum Training {
         loadKg * (1 + Double(reps + rir) / 30)
     }
 
-    /// Best estimated max for an exercise in a session. Very high-rep sets are left out because the formula is unreliable there.
+    /// Best estimated max for an exercise in a session. Test sets are left out: they rest on a count and the others on a guess,
+    /// so comparing them would make the next ordinary session look weak. Very high-rep sets are left out because the formula is unreliable there.
     public static func bestMax(of exercise: Exercise, in session: WorkoutSession) -> Double? {
         session.exercises.filter { $0.exerciseID == exercise.id }.flatMap(\.sets)
-            .filter { $0.countsTowardVolume && $0.reps + $0.rir <= 24 }
+            .filter { $0.countsTowardVolume && !$0.isTestSet && $0.reps + $0.rir <= 24 }
             .compactMap { set -> Double? in
                 let load = (set.weightKg ?? 0) + (exercise.usesBodyweight ? session.bodyweightKg : 0)
                 return load > 0 ? estimatedMax(loadKg: load, reps: set.reps, rir: set.rir) : nil

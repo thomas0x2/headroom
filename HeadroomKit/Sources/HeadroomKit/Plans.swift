@@ -86,14 +86,16 @@ extension AppData {
         for s in active!.exercises[i].sets.indices {
             active!.exercises[i].sets[s].weightKg = weight
             active!.exercises[i].sets[s].reps = 0
+            active!.exercises[i].sets[s].isTest = nil
         }
+        updateEffort(at: i)
     }
 
     /// Adds two sets of an exercise to the end of the workout, and says so if they take a muscle past its limit.
     public mutating func addToWorkout(_ exercise: Exercise, limits: [Muscle: RecoveryLimit], now: Date) {
         guard let session = active, !session.exercises.contains(where: { $0.exerciseID == exercise.id }) else { return }
         let weight = Prescriber.weight(for: exercise, data: self, checkIn: session.checkIn, now: now)
-        let set = { SetLog(weightKg: weight, rir: session.isDeload ? 4 : 2) }
+        let set = { SetLog(weightKg: weight, rir: Effort.standard, targetRir: Effort.standard) }
         var log = ExerciseLog(exerciseID: exercise.id, sets: [set(), set()])
         let over = (exercise.primary + exercise.secondary).first { muscle in
             guard let limit = limits[muscle] else { return false }
@@ -104,6 +106,7 @@ extension AppData {
         }
         if let over { log.note = "This takes your \(over.name.lowercased()) past the weekly limit" }
         active!.exercises.append(log)
+        updateEffort(at: active!.exercises.count - 1)
     }
 
     /// Takes an exercise out of the workout. One with finished sets stays, and so does the last one.

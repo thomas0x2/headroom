@@ -87,8 +87,17 @@ public struct SetLog: Codable, Hashable, Sendable, Identifiable {
     /// Reps in reserve: how many more the lifter could have done.
     public var rir: Int
     public var isDone: Bool
+    /// Reps in reserve the app asked for. This and the next two are optional so that older logs still open.
+    var targetRir: Int?
+    /// Taken to failure to see how well the lifter judges reps in reserve.
+    var isTest: Bool?
+    /// In a test, the rep at which it felt like two were left.
+    public var feltTwoLeftAt: Int?
+    public var target: Int { targetRir ?? 2 }
 
-    public init(id: UUID = UUID(), weightKg: Double?, reps: Int = 0, rir: Int, isDone: Bool = false) {
+    public init(id: UUID = UUID(), weightKg: Double?, reps: Int = 0, rir: Int, isDone: Bool = false,
+                targetRir: Int? = nil, isTest: Bool? = nil, feltTwoLeftAt: Int? = nil) {
+        self.targetRir = targetRir; self.isTest = isTest; self.feltTwoLeftAt = feltTwoLeftAt
         self.id = id; self.weightKg = weightKg; self.reps = reps; self.rir = rir; self.isDone = isDone
     }
 
@@ -234,6 +243,8 @@ public struct AppData: Codable, Hashable, Sendable {
     var restChoices: [String: Int]?
     /// Plans the lifter keeps but isn't following now. Optional so that older logs still open.
     var savedPlans: [TrainingPlan]?
+    /// When the lifter last turned down an effort test. Optional so that older logs still open.
+    var testSkipped: Date?
     public init(profile: Profile, plan: PlanState, sessions: [WorkoutSession] = [], active: WorkoutSession? = nil) {
         self.profile = profile; self.plan = plan; self.sessions = sessions; self.active = active
     }

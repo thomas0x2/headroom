@@ -83,6 +83,7 @@ struct PrescriptionRow: View {
             }
             Text(weightText(item.weightKg, exercise: item.exercise, unit: unit)).font(.subheadline).foregroundStyle(Color.steel)
             if let note = item.note { Text(note).font(.footnote).foregroundStyle(Color.plateBlue) }
+            if item.isTest { Text("Last set to failure, to test how you judge reps left").font(.footnote).foregroundStyle(Color.plateBlue) }
         }
         .padding(.vertical, 11)
         .accessibilityElement(children: .combine)

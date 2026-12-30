@@ -22,7 +22,9 @@ To add technique for an exercise, put these files in `Headroom/Technique`, named
 - **Limit**: each session shows whether a muscle recovered from its past seven days of sets, using strength against the recent best and reported soreness. A Bayesian estimate starts at a typical value and moves with that evidence. The plan's ceiling stays 2.5 sets or more under the estimate.
 - **Sets**: start at about 60% of the ceiling. Add one only when strength has stalled for two weeks and recovery is good. Take two away when recovery is poor two sessions in a row.
 - **Rest**: 90 seconds for single-joint lifts, 2 minutes for other upper-body lifts and 3 for big leg lifts, plus 30 seconds after an all-out set. You can pick another time for any exercise.
-- **Easy week**: after eight weeks, or when at least half of the muscles have had two bad sessions in a row.
+- **Effort**: sets aim for 2 reps left, and the last set of machine, cable and safe single-joint exercises for 0 to 1. Easy weeks, sore muscles and low energy turn that off.
+- **Effort tests**: now and then the last set of one safe single-joint exercise goes to failure, and the lifter says at which rep it felt like 2 were left. The app asks for more or fewer reps left when their tests show they misjudge it. Heavy barbell lifts never move closer to failure because of this.
+- **Easy week**: only when at least half of the muscles, and three or more, have had two bad sessions in a row. There is no fixed schedule.
 - **Bad days**: one bad session only holds the weight and sets. It can't lower a limit or start an easy week until the next session is bad too.
 
 ## Records and progress

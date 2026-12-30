@@ -15,7 +15,7 @@ struct WorkoutView: View {
             NavigationStack {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
-                        Text(session.isDeload ? "Easy week. Stop with about 4 reps left in each set." : "Stop each set with about 2 reps left. The weight goes up next time once every set reaches the top of its rep range.")
+                        Text(session.isDeload ? "Easy week. Stop with about 4 reps left in each set." : "Stop each set with as many reps left as its row shows. The weight goes up next time once every set reaches the top of its rep range.")
                             .foregroundStyle(Color.steel)
                         ForEach(session.exercises) { log in
                             if let exercise = ExerciseLibrary[log.exerciseID] {
@@ -164,6 +164,7 @@ struct ExerciseCard: View {
                     SetRow(number: index + 1, set: set, logID: log.id, exercise: exercise, unit: unit, focus: focus)
                 }
             }
+            EffortHint(log: log, exercise: exercise)
             RecordNotice(log: log, exercise: exercise)
             RestPicker(log: log, exercise: exercise)
         }
@@ -184,17 +185,11 @@ struct ExerciseCard: View {
         Menu {
             if !hasDoneSets { Button("Swap exercise", systemImage: "arrow.left.arrow.right") { swapInPlan = false; swapping = true } }
             Button("Add a set") {
-                store.edit(refreshing: false) { data in
-                    guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }), let last = log.sets.last else { return }
-                    data.active!.exercises[i].sets.append(SetLog(weightKg: last.weightKg, rir: last.rir))
-                }
+                store.edit(refreshing: false) { $0.addSet(to: log.id) }
             }
             if log.sets.count > 1, log.sets.last?.isDone == false {
                 Button("Remove last set", role: .destructive) {
-                    store.edit(refreshing: false) { data in
-                        guard let i = data.active?.exercises.firstIndex(where: { $0.id == log.id }) else { return }
-                        data.active!.exercises[i].sets.removeLast()
-                    }
+                    store.edit(refreshing: false) { $0.removeLastSet(from: log.id) }
                 }
             }
             if !hasDoneSets, (store.data?.active?.exercises.count ?? 0) > 1 {
@@ -204,6 +199,50 @@ struct ExerciseCard: View {
             Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(.rect)
         }
         .accessibilityLabel("Options for \(exercise.name)")
+    }
+}
+
+/// What to do differently in the last set: go close to failure, or all the way for a test.
+struct EffortHint: View {
+    @Environment(Store.self) private var store
+    let log: ExerciseLog
+    let exercise: Exercise
+
+    var body: some View {
+        if let set = log.sets.last(where: \.isTestSet) {
+            VStack(alignment: .leading, spacing: 4) {
+                if !set.isDone {
+                    Text("The last set is a test").font(.subheadline.weight(.semibold))
+                    Text("Keep going until you can't do another good rep. Remember the rep where it feels like you have 2 left.")
+                        .font(.footnote).foregroundStyle(Color.steel)
+                    Button("Skip the test") { store.edit(refreshing: false) { $0.skipTest(in: log.id, now: store.now) } }
+                        .font(.subheadline).foregroundStyle(Color.plateBlue).frame(minHeight: 44)
+                } else {
+                    Menu {
+                        Picker("Rep where it felt like 2 left", selection: Binding(get: { set.feltTwoLeftAt }, set: { rep in store.updateSet(set.id, in: log.id) { $0.feltTwoLeftAt = rep } })) {
+                            ForEach(max(1, set.reps - 8)...max(1, set.reps), id: \.self) { Text("Rep \($0)").tag(Int?.some($0)) }
+                        }
+                    } label: {
+                        HStack {
+                            Text("It felt like 2 left at")
+                            Spacer()
+                            Text(set.feltTwoLeftAt.map { "Rep \($0)" } ?? "Choose").font(.figure).foregroundStyle(Color.plateBlue)
+                            Image(systemName: "chevron.up.chevron.down").font(.footnote).foregroundStyle(Color.steel)
+                        }
+                        .foregroundStyle(Color.ink).frame(minHeight: 44).contentShape(.rect)
+                    }
+                    if let felt = set.feltTwoLeftAt, felt <= set.reps { Text(result(set.reps - felt)).font(.footnote).foregroundStyle(Color.steel) }
+                }
+            }
+        } else if let last = log.sets.last, last.target < 2, exercise.canPushLastSet, !log.sets.dropLast().contains(where: { $0.target <= last.target }) {
+            Text("Push the last set: \(last.target == 0 ? "stop when it feels like none are left" : "stop with 0 or 1 rep left").")
+                .font(.footnote).foregroundStyle(Color.steel)
+        }
+    }
+
+    private func result(_ left: Int) -> String {
+        let had = "You had \(left == 0 ? "none" : "\(left)") left when it felt like 2."
+        return left == 2 ? had + " Good judgement." : had + " If your tests keep showing this, the app adjusts how many reps left it asks for."
     }
 }
 
@@ -287,7 +326,7 @@ struct SetRow: View {
                     // The range is only a goal, so ticking asks what was really done.
                     Menu {
                         Section("Reps you did") {
-                            ForEach(max(1, exercise.repLow - 3)...(exercise.repHigh + 3), id: \.self) { reps in
+                            ForEach(max(1, exercise.repLow - 3)...(exercise.repHigh + (set.isTestSet ? 10 : 3)), id: \.self) { reps in
                                 Button("\(reps)") {
                                     focus.wrappedValue = nil
                                     store.finishSet(set.id, reps: reps, in: logID)
