@@ -18,6 +18,10 @@ extension Color {
     static let plateBlue = adaptive(0x1D4FC4, 0x6E9BFF)
     static let onBlue = adaptive(0xFFFFFF, 0x0B1626)
     static let plateRed = adaptive(0xC1272D, 0xFF6B6B)
+    static let bodyBase = adaptive(0xCBD3D8, 0x1D272E)
+    static let fatigueFresh = adaptive(0xFFFFFF, 0x36434D)
+    static let fatigueLow = adaptive(0xB4C8F5, 0x38528F)
+    static let fatigueMedium = adaptive(0x6C92E6, 0x4E74CC)
 }
 
 extension Font {

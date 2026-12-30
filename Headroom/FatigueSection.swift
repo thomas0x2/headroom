@@ -1,70 +1,85 @@
 import HeadroomKit
 import SwiftUI
 
-/// A bar for each muscle with the fatigue it still carries. Words instead of numbers, because it is only an estimate.
+/// A body with each muscle coloured by the fatigue it still carries. Words instead of numbers, because it is only an estimate.
 struct FatigueSection: View {
     let fatigue: [Muscle: Double]
-    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var selected: Muscle?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Fatigue now").font(.sectionTitle)
                 Text("An estimate of what's left from your recent workouts.").font(.footnote).foregroundStyle(Color.steel)
             }
-            Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 12) {
-                ForEach(Muscle.allCases) { muscle in
-                    let value = fatigue[muscle] ?? 0
-                    let level = Fatigue.Level(value).name
-                    if typeSize.isAccessibilitySize {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(muscle.name).font(.body.weight(.medium))
-                            Text(level).font(.subheadline).foregroundStyle(Color.steel)
-                            FatigueBar(value: value)
-                        }
-                        .accessibilityElement(children: .ignore).accessibilityLabel(muscle.name).accessibilityValue(level)
-                    } else {
-                        GridRow {
-                            // Read as one row, because a modifier on a GridRow applies to each cell.
-                            Text(muscle.name).font(.body.weight(.medium)).fixedSize().accessibilityValue(level)
-                            FatigueBar(value: value)
-                            Text(level).font(.subheadline).foregroundStyle(Color.steel).fixedSize().accessibilityHidden(true)
-                        }
+            HStack(spacing: 12) {
+                ForEach(BodySide.allCases, id: \.self) { side in
+                    VStack(spacing: 6) {
+                        BodyFigure(side: side, fatigue: fatigue, selected: $selected)
+                        Text(side.name).font(.footnote).foregroundStyle(Color.steel)
                     }
+                    .frame(maxWidth: 190)
                 }
             }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Estimated fatigue by muscle")
+            .accessibilityValue(Muscle.allCases.map { "\($0.name): \(level($0).name)" }.joined(separator: ", "))
+            Group {
+                if let selected {
+                    Text("\(selected.name): ").fontWeight(.semibold) + Text(level(selected).name)
+                } else {
+                    Text("Tap a muscle to see its name.").foregroundStyle(Color.steel)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
+            legend
             Text("It counts your hard sets and how close to failure they were, then fades over a few days. How sore and how strong you were at your last workouts corrects it. It doesn't change your plan.")
                 .font(.footnote).foregroundStyle(Color.steel)
         }
     }
-}
 
-private struct FatigueBar: View {
-    let value: Double
+    private func level(_ muscle: Muscle) -> Fatigue.Level { Fatigue.Level(fatigue[muscle] ?? 0) }
 
-    var body: some View {
-        GeometryReader { space in
-            ZStack(alignment: .leading) {
-                Rectangle().fill(Color.shaft).frame(height: 4)
-                if Fatigue.Level(value) != .fresh {
-                    UnevenRoundedRectangle(bottomTrailingRadius: 4, topTrailingRadius: 4)
-                        .fill(Color.plateBlue).frame(width: space.size.width * value, height: 16)
-                }
-            }
-            .frame(maxHeight: .infinity)
+    private var legend: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 18) { legendItems }
+            VStack(alignment: .leading, spacing: 6) { legendItems }
         }
-        .frame(height: 20)
+        .frame(maxWidth: .infinity)
         .accessibilityHidden(true)
+    }
+
+    private var legendItems: some View {
+        ForEach([Fatigue.Level.fresh, .low, .medium, .high], id: \.self) { level in
+            HStack(spacing: 6) {
+                RoundedRectangle(cornerRadius: 3).fill(level.color)
+                    .overlay { RoundedRectangle(cornerRadius: 3).strokeBorder(Color.shaft) }
+                    .frame(width: 14, height: 14)
+                Text(level.name).font(.footnote).foregroundStyle(Color.steel).fixedSize()
+            }
+        }
     }
 }
 
-private extension Fatigue.Level {
+extension Fatigue.Level {
     var name: String {
         switch self {
         case .fresh: "Fresh"
         case .low: "Low"
         case .medium: "Medium"
         case .high: "High"
+        }
+    }
+
+    /// One hue that gets stronger with fatigue. Red is kept for going over a limit.
+    var color: Color {
+        switch self {
+        case .fresh: .fatigueFresh
+        case .low: .fatigueLow
+        case .medium: .fatigueMedium
+        case .high: .plateBlue
         }
     }
 }
