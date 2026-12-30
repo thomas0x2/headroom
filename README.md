@@ -4,6 +4,7 @@ A lift tracker for iPhone (iOS 18 or later) that plans training for muscle size 
 
 - `HeadroomKit`: the training engine, with no interface code. `./test.sh` runs its tests, with or without Xcode.
 - `Headroom`: the SwiftUI app. Data is one JSON file on the phone.
+- `HeadroomWidget`: the Home Screen widget. The app leaves it a small copy of the weekly sets in a shared folder (an App Group), and the training log itself stays in the app. If you use your own team, change `com.thomas0x2.headroom` in the project, `Headroom.entitlements` and `SharedVolume.swift`.
 - `whoop-server`: optional WHOOP sign-in. See `docs/whoop.md`.
 - `tools/snapshot.sh <folder>`: saves a picture of each screen without the simulator.
 
@@ -31,6 +32,7 @@ To add technique for an exercise, put these files in `Headroom/Technique`, named
 
 - **Records**: a set is a record when it is heavier than anything before it on that exercise, or has more reps than any set at that weight or more. Each exercise gets at most one per workout, and the first workout sets the baseline. Records are worked out from the log, so deleting a workout corrects them.
 - **Strength by muscle**: the average change in estimated one-rep max on the exercises that train the muscle directly. Each exercise is compared only with itself, and easy weeks are left out.
+- **Widget**: total hard sets in each week, each set counted once. The large size adds this week's sets and limit for each muscle, where exercises that only assist count half. Weeks start on the same day as the plan's.
 - **Weekly sets**: hard sets for a muscle in each week of the plan, next to its current limit.
 
 The typical values, thresholds and 2.5-set margin are judgement calls. They are constants in `Recovery.swift` and `Planner.swift`. The simulated lifters in the tests check that the plan behaves, not that it matches real people. A limit can only be learned from volumes the lifter has tried.

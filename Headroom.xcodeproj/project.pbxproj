@@ -8,17 +8,73 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* HeadroomKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* HeadroomKit */; };
+		A20000000000000000000001 /* HeadroomKit in Frameworks */ = {isa = PBXBuildFile; productRef = A20000000000000000000002 /* HeadroomKit */; };
+		A20000000000000000000003 /* HeadroomWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* HeadroomWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A20000000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A20000000000000000000007;
+			remoteInfo = HeadroomWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A20000000000000000000008 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A20000000000000000000003 /* HeadroomWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000003 /* Headroom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Headroom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000013 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		A20000000000000000000004 /* HeadroomWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadroomWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000005 /* Headroom.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Headroom.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A20000000000000000000009 /* Exceptions for "Headroom" folder in "HeadroomWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Theme.swift,
+			);
+			target = A20000000000000000000007 /* HeadroomWidget */;
+		};
+		A2000000000000000000000A /* Exceptions for "HeadroomWidget" folder in "HeadroomWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A20000000000000000000007 /* HeadroomWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000004 /* Headroom */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A20000000000000000000009 /* Exceptions for "Headroom" folder in "HeadroomWidget" target */,
+			);
 			path = Headroom;
+			sourceTree = "<group>";
+		};
+		A2000000000000000000000B /* HeadroomWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A2000000000000000000000A /* Exceptions for "HeadroomWidget" folder in "HeadroomWidget" target */,
+			);
+			path = HeadroomWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +88,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2000000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000000000000000000001 /* HeadroomKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -39,6 +103,8 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000004 /* Headroom */,
+				A2000000000000000000000B /* HeadroomWidget */,
+				A20000000000000000000005 /* Headroom.entitlements */,
 				A10000000000000000000013 /* Signing.xcconfig */,
 				A10000000000000000000007 /* Products */,
 			);
@@ -48,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000003 /* Headroom.app */,
+				A20000000000000000000004 /* HeadroomWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,10 +129,12 @@
 				A10000000000000000000009 /* Sources */,
 				A10000000000000000000005 /* Frameworks */,
 				A1000000000000000000000A /* Resources */,
+				A20000000000000000000008 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A2000000000000000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000004 /* Headroom */,
@@ -77,6 +146,29 @@
 			productName = Headroom;
 			productReference = A10000000000000000000003 /* Headroom.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A20000000000000000000007 /* HeadroomWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2000000000000000000000E /* Build configuration list for PBXNativeTarget "HeadroomWidget" */;
+			buildPhases = (
+				A2000000000000000000000F /* Sources */,
+				A2000000000000000000000C /* Frameworks */,
+				A20000000000000000000010 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A2000000000000000000000B /* HeadroomWidget */,
+			);
+			name = HeadroomWidget;
+			packageProductDependencies = (
+				A20000000000000000000002 /* HeadroomKit */,
+			);
+			productName = HeadroomWidget;
+			productReference = A20000000000000000000004 /* HeadroomWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -104,12 +196,20 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000008 /* Headroom */,
+				A20000000000000000000007 /* HeadroomWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A1000000000000000000000A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A20000000000000000000010 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -126,7 +226,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2000000000000000000000F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A2000000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A20000000000000000000007 /* HeadroomWidget */;
+			targetProxy = A20000000000000000000006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A1000000000000000000000D /* Debug */ = {
@@ -224,6 +339,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = Headroom.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -248,6 +364,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = Headroom.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -262,6 +379,54 @@
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.thomas0x2.headroom;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A20000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = Headroom.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadroomWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Headroom;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thomas0x2.headroom.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A20000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = Headroom.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadroomWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Headroom;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thomas0x2.headroom.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -287,6 +452,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A2000000000000000000000E /* Build configuration list for PBXNativeTarget "HeadroomWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A20000000000000000000011 /* Debug */,
+				A20000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -298,6 +472,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		A10000000000000000000002 /* HeadroomKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HeadroomKit;
+		};
+		A20000000000000000000002 /* HeadroomKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = HeadroomKit;
 		};
