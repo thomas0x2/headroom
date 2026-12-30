@@ -41,7 +41,7 @@ struct SetupView: View {
                         }
                         .pickerStyle(.segmented).frame(width: 120)
                     }
-                    Text("Used for pull-ups, dips and other bodyweight lifts.").font(.footnote).foregroundStyle(Color.steel)
+                    Text("Used for bodyweight lifts such as pull-ups, and for your protein goal.").font(.footnote).foregroundStyle(Color.steel)
                 }
                 Button("Build my plan") {
                     let kg = bodyweight.map(unit.toKg) ?? 75

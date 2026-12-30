@@ -275,7 +275,7 @@ private struct TrendChart: View {
     }
 }
 
-private struct Readout: View {
+struct Readout: View {
     let value: String
     let caption: String
     var body: some View {
