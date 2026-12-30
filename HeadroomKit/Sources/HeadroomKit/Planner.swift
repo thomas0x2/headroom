@@ -69,12 +69,19 @@ public enum Planner {
         guard !thisWeek.isEmpty else { return true }
 
         var strainByMuscle: [Muscle: Double] = [:]
+        // Anyone can have a bad day, so sets come down only after two bad sessions in a row.
+        var overreached: Set<Muscle> = []
         for muscle in Muscle.allCases {
-            let recent = Evidence.observations(for: muscle, sessions: sessions).filter { $0.date >= weekStart }
-            if !recent.isEmpty { strainByMuscle[muscle] = recent.map(\.strain).reduce(0, +) / Double(recent.count) }
+            let all = Evidence.observations(for: muscle, sessions: sessions)
+            let recent = all.filter { $0.date >= weekStart }
+            guard !recent.isEmpty else { continue }
+            let strain = recent.map(\.strain).reduce(0, +) / Double(recent.count)
+            strainByMuscle[muscle] = strain
+            let twoInARow = zip(all, all.dropFirst()).contains { $0.strained && $1.strained && $1.date >= weekStart }
+            if strain > 0.6, twoInARow { overreached.insert(muscle) }
         }
 
-        let strained = strainByMuscle.values.filter { $0 > 0.6 }.count
+        let strained = overreached.count
         if data.plan.week >= longestBlock || (strained >= 3 && strained * 2 >= strainByMuscle.count) {
             data.plan.phase = .deload
             data.plan.week = 1
@@ -93,7 +100,7 @@ public enum Planner {
             let done = thisWeek.reduce(0) { $0 + Training.sets(for: muscle, in: $1) }
             let strain = strainByMuscle[muscle] ?? 0.4
             var (next, change): (Int, TargetChange)
-            if strain > 0.6 { (next, change) = (current - 2, .down) }
+            if overreached.contains(muscle) { (next, change) = (current - 2, .down) }
             else if done < 0.75 * (planned[muscle] ?? 0) { (next, change) = (current, .missed) }
             else if strain >= 0.35 { (next, change) = (current, .hold) }
             else if (planned[muscle] ?? 0) + 1 < Double(current) { (next, change) = (Int((planned[muscle] ?? 0).rounded(.up)) + 1, .planFull) }
@@ -246,14 +253,15 @@ public enum Prescriber {
     /// Keeps the weight until every set reaches the top of the rep range, then adds a step.
     static func nextWeight(for exercise: Exercise, sessions: [WorkoutSession], unit: WeightUnit,
                            hold: Bool, deload: Bool, now: Date) -> Double? {
-        let last = sessions.reversed().lazy.filter { !$0.isDeload }.compactMap { session -> (Date, [SetLog])? in
+        // The sets at the heaviest weight, from the last two workouts with this exercise.
+        let lastTwo = Array(sessions.reversed().lazy.filter { !$0.isDeload }.compactMap { session -> (date: Date, weight: Double, top: [SetLog])? in
             let sets = session.exercises.filter { $0.exerciseID == exercise.id }.flatMap(\.sets).filter(\.countsTowardVolume)
-            return sets.isEmpty ? nil : (session.date, sets)
-        }.first
-        guard let (date, sets) = last else { return exercise.usesBodyweight ? 0 : nil }
+            guard !sets.isEmpty else { return nil }
+            let weight = sets.compactMap(\.weightKg).max() ?? 0
+            return (session.date, weight, sets.filter { ($0.weightKg ?? 0) == weight })
+        }.prefix(2))
+        guard let (date, weight, top) = lastTwo.first else { return exercise.usesBodyweight ? 0 : nil }
 
-        let weight = sets.compactMap(\.weightKg).max() ?? 0
-        let top = sets.filter { ($0.weightKg ?? 0) == weight }
         let rir = Double(top.map(\.rir).reduce(0, +)) / Double(top.count)
         let step = exercise.step(in: unit)
         func lighter(_ factor: Double) -> Double {
@@ -262,7 +270,9 @@ public enum Prescriber {
 
         if deload || now.timeIntervalSince(date) > 21 * 86_400 { return lighter(0.9) }
         // Reps drop from set to set, so one short set at the end doesn't mean the weight is too heavy.
-        if top.filter({ $0.reps < exercise.repLow }).count * 2 >= top.count { return lighter(0.95) }
+        // One bad day doesn't either, so it takes two in a row.
+        let tooHeavy = lastTwo.allSatisfy { $0.top.filter { $0.reps < exercise.repLow }.count * 2 >= $0.top.count }
+        if lastTwo.count == 2, tooHeavy { return lighter(0.95) }
         if hold || rir < 1 { return weight }
         return top.allSatisfy { $0.reps >= exercise.repHigh } ? weight + step : weight
     }

@@ -184,6 +184,39 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
         #expect(data.plan.changes[.chest] == .down)
     }
 
+    /// One bench session a week, with the given reps.
+    func weekly(_ reps: [Int], sets: Int = 5) -> AppData {
+        var data = newData()
+        data.plan.days = [TrainingDay(name: "Chest", exerciseIDs: ["bench", "cable-fly"])]
+        for (w, r) in reps.enumerated() {
+            data.sessions.append(benchSession(w * 7, sets: sets, reps: r))
+            data.plan.targets[.chest] = min(data.plan.targets[.chest]!, 8)
+            Planner.advance(&data, now: day(w * 7 + 7))
+        }
+        return data
+    }
+
+    @Test func oneBadSessionAWeekHoldsSetsAndTwoTakeThemAway() {
+        let bad = weekly([8, 8, 4])
+        #expect(Evidence.observations(for: .chest, sessions: bad.sessions).last!.strained)
+        #expect(bad.plan.targets[.chest] == 8)
+        #expect(bad.plan.changes[.chest] != .down)
+        let twice = weekly([8, 8, 4, 4])
+        #expect(twice.plan.targets[.chest] == 6)
+        #expect(twice.plan.changes[.chest] == .down)
+        #expect(weekly([8, 8, 4, 8, 4]).plan.changes[.chest] != .down)
+    }
+
+    @Test func oneBadSessionLeavesTheLimitAlone() {
+        func ceiling(_ reps: [Int]) -> Int {
+            var data = newData()
+            data.sessions = reps.enumerated().map { benchSession($0 * 7, sets: 12, reps: $1) }
+            return RecoveryModel.limits(for: data, now: day(reps.count * 7))[.chest]!.ceiling
+        }
+        #expect(ceiling([8, 8, 4]) >= ceiling([8, 8]))
+        #expect(ceiling([8, 8, 4, 4]) < ceiling([8, 8]))
+    }
+
     @Test func maintainedMusclesStayLow() {
         #expect(newData(profile: Profile(priorities: [.calves: .maintain])).plan.targets[.calves] == Planner.maintenanceTarget)
     }
@@ -200,7 +233,8 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
         #expect(next([benchSession(0, reps: 7)]) == 80)
         #expect(next([benchSession(0, reps: 10)]) == 82.5)
         #expect(next([benchSession(0, reps: 10, rir: 0)]) == 80)
-        #expect(next([benchSession(0, reps: 4, rir: 0)]) == 75)
+        #expect(next([benchSession(0, reps: 4, rir: 0)]) == 80)
+        #expect(next([benchSession(0, reps: 4, rir: 0), benchSession(3, reps: 4, rir: 0)]) == 75)
         #expect(next([benchSession(0, reps: 10)], hold: true) == 80)
         #expect(next([benchSession(0, reps: 10)], deload: true) == 72.5)
         #expect(next([benchSession(0, reps: 10)], at: 30) == 72.5)
@@ -208,9 +242,11 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
 
     @Test func weightFollowsAllSetsInTheRange() {
         func after(_ reps: [Int]) -> Double? {
-            var session = benchSession(0, sets: reps.count)
-            for (i, r) in reps.enumerated() { session.exercises[0].sets[i].reps = r }
-            return next([session])
+            next([0, 3].map { n in
+                var session = benchSession(n, sets: reps.count)
+                for (i, r) in reps.enumerated() { session.exercises[0].sets[i].reps = r }
+                return session
+            })
         }
         #expect(after([10, 10, 10, 10]) == 82.5)
         #expect(after([12, 11, 10, 10]) == 82.5)
@@ -218,6 +254,14 @@ func newData(days: Int = 4, profile: Profile = Profile()) -> AppData {
         // One short set at the end is ordinary fatigue. Half of them means the weight is too heavy.
         #expect(after([9, 8, 7, 5]) == 80)
         #expect(after([7, 6, 5, 5]) == 75)
+    }
+
+    @Test func aBadDayOnlyHoldsTheWeight() {
+        let good = benchSession(0, reps: 8), bad = benchSession(3, reps: 4, rir: 0, sore: .recovered, energy: .low)
+        #expect(next([good, bad]) == 80)
+        #expect(next([good, bad], hold: true) == 80)
+        #expect(next([benchSession(0, reps: 4, rir: 0), benchSession(3, reps: 8), benchSession(5, reps: 4, rir: 0)]) == 80)
+        #expect(next([good, bad, benchSession(5, reps: 4, rir: 0)]) == 75)
     }
 
     @Test func aNewWorkoutHasNoRepsFilledIn() {

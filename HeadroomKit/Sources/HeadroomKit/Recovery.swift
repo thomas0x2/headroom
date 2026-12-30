@@ -203,8 +203,12 @@ public enum RecoveryModel {
 
     public static func limits(for data: AppData, now: Date) -> [Muscle: RecoveryLimit] {
         Dictionary(uniqueKeysWithValues: Muscle.allCases.map { muscle in
-            (muscle, limit(for: muscle, level: data.profile.level,
-                           observations: Evidence.observations(for: muscle, sessions: data.sessions), now: now))
+            let all = Evidence.observations(for: muscle, sessions: data.sessions)
+            // A bad latest session may just be a bad day, so it waits for the next one before it can lower the limit.
+            let isLoneBadDay = all.last?.strained == true && all.dropLast().last?.strained != true
+            var result = limit(for: muscle, level: data.profile.level, observations: isLoneBadDay ? all.dropLast() : all, now: now)
+            result.observationCount = all.count
+            return (muscle, result)
         })
     }
 }
