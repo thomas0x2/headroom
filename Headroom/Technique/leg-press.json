@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Let your knees come down"
+  },
+  {
+   "at": 2.0,
+   "text": "Hips stay on the pad"
+  },
+  {
+   "at": 2.2,
+   "text": "Press through your whole foot"
+  },
+  {
+   "at": 3.2,
+   "text": "Knees almost straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Sit with your hips and back flat on the pads. Put your feet hip to shoulder width on the plate."
+  },
+  {
+   "title": "Release",
+   "text": "Press the plate up a little and open the safety handles."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your knees slowly toward your chest, in line with your toes."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop at about 90°, or a little deeper as long as your hips stay down."
+  },
+  {
+   "title": "Press",
+   "text": "Push through your whole foot until your knees are almost straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips curling off the pad",
+   "text": "You went too deep. Stop a bit earlier."
+  },
+  {
+   "title": "Slamming your knees straight",
+   "text": "Keep a small bend at the top."
+  },
+  {
+   "title": "Knees falling inward",
+   "text": "Keep them over your toes."
+  },
+  {
+   "title": "Tiny reps with a lot of weight",
+   "text": "Take plates off and go to at least 90°."
+  },
+  {
+   "title": "Pushing on your knees with your hands",
+   "text": "Hold the handles and let your legs work."
+  }
+ ],
+ "note": "Foot height makes a small difference. Start in the middle of the plate and use what feels good.",
+ "sources": [
+  {
+   "title": "Leg press muscle activity, review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7369968"
+  },
+  {
+   "title": "Leg press, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/leg-press"
+  }
+ ]
+}

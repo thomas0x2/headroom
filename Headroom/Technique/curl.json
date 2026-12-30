@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Grip",
+   "text": "Hold the bar at shoulder width, palms up. Stand tall."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them next to your ribs."
+  },
+  {
+   "title": "Curl",
+   "text": "Bend your elbows and bring the weight up without moving your body."
+  },
+  {
+   "title": "Top",
+   "text": "Stop when your biceps are fully squeezed."
+  },
+  {
+   "title": "Lower",
+   "text": "Take about two seconds and straighten your arms fully."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Swinging your back",
+   "text": "Try a set with your back against a wall. If you can't lift it there, go lighter."
+  },
+  {
+   "title": "Elbows moving forward",
+   "text": "Keep them by your sides so your shoulders don't help."
+  },
+  {
+   "title": "Not straightening your arms",
+   "text": "The lower half of the curl gave more growth near the elbow in one study."
+  },
+  {
+   "title": "Bending your wrists",
+   "text": "Keep your wrists in line with your forearms."
+  },
+  {
+   "title": "Dropping the weight",
+   "text": "Take about two seconds on the way down. If you can't slow it, go lighter."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Curl range of motion and biceps growth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960616"
+  },
+  {
+   "title": "Curl mistakes, Built With Science",
+   "url": "https://builtwithscience.com/fitness-tips/fix-bicep-curls-mistakes"
+  },
+  {
+   "title": "Biceps curl, ACE",
+   "url": "https://www.acefitness.org/resources/everyone/exercise-library/70/bicep-curl/"
+  }
+ ]
+}

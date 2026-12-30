@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Sit straight down"
+  },
+  {
+   "at": 2.0,
+   "text": "Elbows stay high"
+  },
+  {
+   "at": 2.2,
+   "text": "Drive up"
+  },
+  {
+   "at": 3.2,
+   "text": "Stand tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Bar",
+   "text": "Rest the bar on the front of your shoulders, close to your neck. Your fingers only keep it there."
+  },
+  {
+   "title": "Elbows",
+   "text": "Point them forward and keep them high."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand just outside shoulder width with your toes turned out a little."
+  },
+  {
+   "title": "Down",
+   "text": "Go straight down with your chest up. Let your knees move forward over your toes."
+  },
+  {
+   "title": "Up",
+   "text": "Push through the whole foot and lead with your elbows."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows dropping",
+   "text": "The bar rolls forward. Lift your elbows before each rep."
+  },
+  {
+   "title": "Heels lifting",
+   "text": "Work on ankle movement or use shoes with a raised heel."
+  },
+  {
+   "title": "Knees falling inward",
+   "text": "Keep them over your toes."
+  },
+  {
+   "title": "Hips rising first",
+   "text": "Think \"elbows up\" as you start to stand."
+  },
+  {
+   "title": "Holding the bar in your hands",
+   "text": "It should sit on your shoulders. If your wrists hurt, cross your arms or use straps."
+  }
+ ],
+ "note": "Compared with a back squat, your chest stays more upright, and the knees move the same way.",
+ "sources": [
+  {
+   "title": "Front and back squat compared",
+   "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/4916"
+  },
+  {
+   "title": "Front squat guide, PowerliftingTechnique",
+   "url": "https://powerliftingtechnique.com/front-squat/"
+  }
+ ]
+}

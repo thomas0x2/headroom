@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Open your arms wide"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms level with your back"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hands under your chest"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hinge",
+   "text": "Bend your knees a little and lean forward until your chest almost faces the floor."
+  },
+  {
+   "title": "Start",
+   "text": "Let your arms hang under your chest with a small bend in the elbows."
+  },
+  {
+   "title": "Raise",
+   "text": "Open your arms out to the sides, leading with your elbows."
+  },
+  {
+   "title": "Top",
+   "text": "Stop when your arms are level with your back."
+  },
+  {
+   "title": "Lower",
+   "text": "Come down slowly, keeping your back still."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Going too heavy",
+   "text": "Small muscles, small weights. Pick one you can raise without a swing."
+  },
+  {
+   "title": "Standing up during the rep",
+   "text": "Keep the same lean. You can rest your chest on an incline bench."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulders away from your ears."
+  },
+  {
+   "title": "Turning it into a row",
+   "text": "Keep the same small elbow bend."
+  },
+  {
+   "title": "Arching your lower back",
+   "text": "Tighten your belly and keep your back flat."
+  }
+ ],
+ "note": "Palms facing each other worked the rear shoulder slightly more than palms down in one study. Use what feels better.",
+ "sources": [
+  {
+   "title": "Reverse fly guide, BarBend",
+   "url": "https://barbend.com/reverse-flye/"
+  },
+  {
+   "title": "Grip and rear shoulder activity",
+   "url": "https://www.lookgreatnaked.com/articles/effect_of_hand_position_on_EMG_activity_of_the_posterior_shoulder_musculature.pdf"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Rise up high"
+  },
+  {
+   "at": 1.0,
+   "text": "Pause at the top"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Deep stretch"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Put the balls of your feet on the edge of the step and your shoulders under the pads."
+  },
+  {
+   "title": "Knees",
+   "text": "Keep them straight but not locked hard."
+  },
+  {
+   "title": "Rise",
+   "text": "Push up as high as you can."
+  },
+  {
+   "title": "Top",
+   "text": "Hold for a moment."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your heels are well below the step."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bouncing",
+   "text": "Pause at the bottom, then push."
+  },
+  {
+   "title": "Not going low enough",
+   "text": "The stretch at the bottom is where calves grow best."
+  },
+  {
+   "title": "Bending your knees to help",
+   "text": "Keep them still."
+  },
+  {
+   "title": "Rolling to the outside of your feet",
+   "text": "Push through your big toe side."
+  },
+  {
+   "title": "Too much weight",
+   "text": "If you only move a few centimetres, go lighter."
+  }
+ ],
+ "note": "In a 12-week study, standing raises grew the big calf muscle far more than seated ones.",
+ "sources": [
+  {
+   "title": "Standing and seated calf raise compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835"
+  },
+  {
+   "title": "Calf raises in the stretched range",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
+  },
+  {
+   "title": "Calf raise guide, Myprotein",
+   "url": "https://us.myprotein.com/thezone/training/calf-raise-exercise-how-to-common-mistakes/"
+  }
+ ]
+}

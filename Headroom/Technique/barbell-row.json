@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull to your belly"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades together"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Grip",
+   "text": "Hold the bar just outside your legs, palms facing you."
+  },
+  {
+   "title": "Hinge",
+   "text": "Bend your knees a little and push your hips back until your chest leans well forward. Keep your back flat."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull the bar toward your belly button and drive your elbows back."
+  },
+  {
+   "title": "Top",
+   "text": "Squeeze your shoulder blades together for a moment."
+  },
+  {
+   "title": "Lower",
+   "text": "Let the bar down until your arms are long, without moving your back."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Standing up as you get tired",
+   "text": "Keep the same lean from the first rep to the last. Go lighter if you rise."
+  },
+  {
+   "title": "Rounding your back",
+   "text": "Lift your chest and tighten your belly before each set."
+  },
+  {
+   "title": "Jerking the weight up",
+   "text": "If your hips have to help, the bar is too heavy."
+  },
+  {
+   "title": "Pulling to your chest with elbows wide",
+   "text": "That works your rear shoulders more. For your lats, pull lower."
+  },
+  {
+   "title": "Short reps",
+   "text": "Start each rep with long arms."
+  }
+ ],
+ "note": "Of the rows tested in one study, this one loaded the lower back most. If your back is tired, use a chest-supported row.",
+ "sources": [
+  {
+   "title": "Three rows compared: back activity and spine load",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19197209/"
+  },
+  {
+   "title": "Rowing guide, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/rowing/"
+  },
+  {
+   "title": "Row mistakes, Cathe",
+   "url": "https://cathe.com/6-mistakes-youre-making-with-barbell-dumbbell-rows/amp"
+  }
+ ]
+}

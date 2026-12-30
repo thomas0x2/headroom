@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Straighten your knees"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze your thighs"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Knees well bent"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Move the back pad so your knees line up with the machine's turning point."
+  },
+  {
+   "title": "Pad",
+   "text": "Set the roller just above your ankles."
+  },
+  {
+   "title": "Hold",
+   "text": "Hold the handles and keep your hips on the seat."
+  },
+  {
+   "title": "Lift",
+   "text": "Straighten your knees and squeeze your thighs for a moment."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your knees are bent past 90°."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips lifting off the seat",
+   "text": "Hold the handles and lower the weight."
+  },
+  {
+   "title": "Kicking the weight up",
+   "text": "Start smoothly."
+  },
+  {
+   "title": "Dropping the weight",
+   "text": "Take about two seconds down."
+  },
+  {
+   "title": "Knees not in line with the machine",
+   "text": "Change the back pad."
+  },
+  {
+   "title": "Stopping high on the way down",
+   "text": "Let your knees bend fully. The stretched part matters most."
+  }
+ ],
+ "note": "If the back pad goes further back, use it. One study found more growth in the front thigh muscle that crosses the hip when lifters leaned back.",
+ "sources": [
+  {
+   "title": "Leg extension and hip angle, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/leg-extension-muscle-growth/"
+  },
+  {
+   "title": "Leg extension guide, REP Fitness",
+   "url": "https://repfitness.com/blogs/training/leg-extensions"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

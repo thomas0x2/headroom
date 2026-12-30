@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Raise out to the side"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms at shoulder height"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "By your sides"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Start",
+   "text": "Stand tall with a dumbbell in each hand and a small bend in your elbows."
+  },
+  {
+   "title": "Lean",
+   "text": "Tip your chest forward just a little."
+  },
+  {
+   "title": "Raise",
+   "text": "Lift your arms out to the side and slightly forward. Think of reaching for the walls."
+  },
+  {
+   "title": "Top",
+   "text": "Stop when your arms are level with your shoulders."
+  },
+  {
+   "title": "Lower",
+   "text": "Take about two seconds on the way down."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Swinging the weight",
+   "text": "If you need your hips, take a lighter pair."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Reach out, not up."
+  },
+  {
+   "title": "Hands higher than elbows",
+   "text": "Lift hand and elbow together."
+  },
+  {
+   "title": "Turning your little fingers up",
+   "text": "This can annoy the shoulder and doesn't help much. Keep your palms facing down."
+  },
+  {
+   "title": "Dropping the arms",
+   "text": "The slow way down is half of the work."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Cable and dumbbell lateral raises compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/"
+  },
+  {
+   "title": "Lateral raise mistakes, BoxLife",
+   "url": "https://boxlifemagazine.com/common-lateral-raise-mistakes-and-fixes/"
+  }
+ ]
+}

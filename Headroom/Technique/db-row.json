@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Pull toward your hip"
+  },
+  {
+   "at": 1.0,
+   "text": "Elbow past your body"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arm long"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Put one knee and one hand on a bench. Keep the other foot flat on the floor."
+  },
+  {
+   "title": "Back",
+   "text": "Make your back flat, almost level with the floor."
+  },
+  {
+   "title": "Pull",
+   "text": "Pull the dumbbell up and back toward your hip, elbow close to your side."
+  },
+  {
+   "title": "Top",
+   "text": "Stop when your elbow is a little above your back."
+  },
+  {
+   "title": "Lower",
+   "text": "Let your arm get long and feel the side of your back stretch."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Twisting your body",
+   "text": "Keep both shoulders level. Only your arm and shoulder blade move."
+  },
+  {
+   "title": "Pulling straight up to your chest",
+   "text": "Aim for your hip to work your lats more."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulder away from your ear."
+  },
+  {
+   "title": "Elbow flaring out",
+   "text": "Keep it close to your side."
+  },
+  {
+   "title": "Weight too heavy",
+   "text": "If you have to jerk it, go lighter."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Dumbbell row guide, PowerliftingTechnique",
+   "url": "https://powerliftingtechnique.com/dumbbell-row/"
+  },
+  {
+   "title": "Rowing guide, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/rowing/"
+  },
+  {
+   "title": "Row mistakes, Cathe",
+   "url": "https://cathe.com/6-mistakes-youre-making-with-barbell-dumbbell-rows/amp"
+  }
+ ]
+}

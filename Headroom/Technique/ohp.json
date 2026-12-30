@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Press straight up"
+  },
+  {
+   "at": 1.0,
+   "text": "Bar over your shoulders"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower with control"
+  },
+  {
+   "at": 3.3,
+   "text": "Back to your collarbones"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Grip",
+   "text": "Hold the bar just outside your shoulders. Rest it low in your palm so your wrists stay straight."
+  },
+  {
+   "title": "Start",
+   "text": "Set the bar on your upper chest, elbows slightly in front of it. Stand with your feet hip-width."
+  },
+  {
+   "title": "Brace",
+   "text": "Tighten your belly and glutes and keep your ribs down."
+  },
+  {
+   "title": "Press",
+   "text": "Move your head back a little and press the bar straight up past your face."
+  },
+  {
+   "title": "Top",
+   "text": "Bring your head forward again and finish with the bar over your shoulders and the middle of your feet."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Leaning back",
+   "text": "Squeeze your glutes. If you still lean, the bar is too heavy."
+  },
+  {
+   "title": "Pressing around your head",
+   "text": "Move your head out of the way so the bar can go straight."
+  },
+  {
+   "title": "Grip too wide",
+   "text": "Your forearms should be upright at the start."
+  },
+  {
+   "title": "Wrists bent back",
+   "text": "Put the bar lower in your hand."
+  },
+  {
+   "title": "Stopping short",
+   "text": "Finish with straight arms, then come back to your collarbones."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Overhead presses compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811"
+  },
+  {
+   "title": "Overhead press mistakes, BarBend",
+   "url": "https://barbend.com/overhead-press-mistakes/"
+  }
+ ]
+}

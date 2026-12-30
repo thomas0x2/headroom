@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower and lean forward a little"
+  },
+  {
+   "at": 2.0,
+   "text": "Elbows bent about 90°"
+  },
+  {
+   "at": 2.2,
+   "text": "Push up"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Start",
+   "text": "Hold yourself up on the bars with straight arms. Push your shoulders down, away from your ears."
+  },
+  {
+   "title": "Lean",
+   "text": "Tip your chest forward a little. This brings in more chest. Staying upright brings in more triceps."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your elbows and go down slowly, elbows pointing back and slightly out."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop when your elbows are bent about 90°, or a bit deeper if your shoulders feel fine."
+  },
+  {
+   "title": "Push",
+   "text": "Push the bars down until your arms are straight again."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Shoulders up by your ears",
+   "text": "Push down into the bars and keep your neck long."
+  },
+  {
+   "title": "Going too deep",
+   "text": "If the front of your shoulder hurts, stop higher."
+  },
+  {
+   "title": "Half reps",
+   "text": "Get to about 90° at the elbow on every rep. Use an assisted machine if you need it."
+  },
+  {
+   "title": "Shoulders rolling forward",
+   "text": "Keep your chest open while you go down."
+  },
+  {
+   "title": "Adding weight too early",
+   "text": "First do clean sets with your own body weight."
+  }
+ ],
+ "note": "Dips take your shoulders close to the end of their range. Skip them if they hurt, and press on a bench instead.",
+ "sources": [
+  {
+   "title": "Bench, bar and ring dips compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9603242/"
+  },
+  {
+   "title": "Dip mistakes, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/are-you-doing-dips-properly-avoid-mistakes"
+  }
+ ]
+}
