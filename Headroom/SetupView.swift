@@ -5,6 +5,7 @@ struct SetupView: View {
     @Environment(Store.self) private var store
     @State private var level: ExperienceLevel? = .intermediate
     @State private var days: Int? = 4
+    @State private var equipment = Set(Equipment.allCases)
     @State private var unit: WeightUnit = .kg
     @State private var bodyweight: Double?
     @FocusState private var typing: Bool
@@ -25,6 +26,10 @@ struct SetupView: View {
                 question("How many days a week will you train?") {
                     ChoiceRow(options: (2...6).map { ($0, "\($0)") }, selection: $days)
                 }
+                question("What can you train with?") {
+                    EquipmentChips(selection: $equipment)
+                    Text("Bodyweight exercises are always included.").font(.footnote).foregroundStyle(Color.steel)
+                }
                 question("Your bodyweight") {
                     HStack {
                         TextField("75", value: $bodyweight, format: .number)
@@ -40,7 +45,9 @@ struct SetupView: View {
                 }
                 Button("Build my plan") {
                     let kg = bodyweight.map(unit.toKg) ?? 75
-                    store.setUp(profile: Profile(level: level ?? .intermediate, unit: unit, bodyweightKg: min(300, max(30, kg))), daysPerWeek: days ?? 4)
+                    var profile = Profile(level: level ?? .intermediate, unit: unit, bodyweightKg: min(300, max(30, kg)))
+                    profile.equipment = equipment
+                    store.setUp(profile: profile, daysPerWeek: days ?? 4)
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(level == nil || days == nil)

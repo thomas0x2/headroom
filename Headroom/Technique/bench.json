@@ -1,0 +1,31 @@
+{
+  "cues": [
+    { "at": 0, "text": "Lower to your lower chest" },
+    { "at": 1.8, "text": "Touch lightly" },
+    { "at": 2.2, "text": "Press up and slightly back" },
+    { "at": 3.4, "text": "Arms straight at the top" }
+  ],
+  "steps": [
+    { "title": "Set up", "text": "Lie with your eyes under the bar and both feet flat. Squeeze your shoulder blades together and keep them there for the whole set." },
+    { "title": "Grip", "text": "Hold wider than your shoulders, thumbs around the bar. Rest the bar low in your palm, over your wrist. If your shoulders get sore, move your hands in." },
+    { "title": "Lower", "text": "Breathe in and hold it. Bring the bar down under control to your lower chest, at or just below your nipples." },
+    { "title": "Touch", "text": "Touch lightly on the same spot every rep, with your forearms close to upright under the bar." },
+    { "title": "Press", "text": "Push your feet into the floor and drive the bar up and back, until it is over your shoulders. Breathe out near the top." }
+  ],
+  "mistakes": [
+    { "title": "Elbows straight out to the sides", "text": "Bring them in to about 45 to 70° from your body. Your forearms should still be close to upright at the bottom." },
+    { "title": "Touching too high or too low", "text": "Near the collarbone or on the belly, the bar is harder on your shoulders. Aim for the orange band." },
+    { "title": "Bouncing off the chest", "text": "Slow the last part down and touch, then press. If you can't, the weight is too heavy." },
+    { "title": "Pressing straight up", "text": "From the lower chest, the bar has to move back toward your shoulders as it rises." },
+    { "title": "Shoulders rolling forward at the top", "text": "Straighten your arms, but keep your shoulder blades squeezed against the bench." },
+    { "title": "Hips lifting off the bench", "text": "Push your feet away from you instead of straight down. A small arch in your back is fine." },
+    { "title": "Wrists bent back", "text": "Move the bar lower in your hand so it sits above your forearm." }
+  ],
+  "note": "Training alone? Set the safety bars just below chest height.",
+  "sources": [
+    { "title": "Stronger By Science: bench press bar path", "url": "https://www.strongerbyscience.com/bench-press-bar-path/" },
+    { "title": "James Madison University: bench press technique", "url": "https://educ.jmu.edu/~strength/CSCCA/CSCCa_ex_tech_Bench_Press.htm" },
+    { "title": "PowerliftingTechnique: bench press mistakes", "url": "https://powerliftingtechnique.com/bench-press-mistakes/" },
+    { "title": "Bar path and grip width, measured in lifters", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7862765/" }
+  ]
+}

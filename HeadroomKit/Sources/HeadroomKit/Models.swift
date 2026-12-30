@@ -25,9 +25,18 @@ public enum WeightUnit: String, Codable, CaseIterable, Sendable, Identifiable {
     }
 }
 
+public enum Equipment: String, Codable, CaseIterable, Sendable, Identifiable {
+    case barbell, dumbbells, cables, machines, bodyweight
+    public var id: String { rawValue }
+    public var name: String { rawValue.capitalized }
+    /// What a gym may or may not have. Bodyweight exercises are always possible.
+    public static let optional: [Equipment] = [.barbell, .dumbbells, .cables, .machines]
+}
+
 public struct Exercise: Codable, Hashable, Sendable, Identifiable {
     public var id: String
     public var name: String
+    public var equipment: Equipment
     /// Muscles that get a full set from each set of this exercise.
     public var primary: [Muscle]
     /// Muscles that get half a set from each set of this exercise.
@@ -39,10 +48,17 @@ public struct Exercise: Codable, Hashable, Sendable, Identifiable {
     /// The lifter's bodyweight is part of the load, and logged weight is what they add.
     public var usesBodyweight: Bool
 
-    public init(id: String, name: String, primary: [Muscle], secondary: [Muscle] = [],
+    public init(id: String, name: String, equipment: Equipment = .bodyweight, primary: [Muscle], secondary: [Muscle] = [],
                 stepKg: Double = 2.5, repLow: Int = 8, repHigh: Int = 12, usesBodyweight: Bool = false) {
-        self.id = id; self.name = name; self.primary = primary; self.secondary = secondary
+        self.id = id; self.name = name; self.equipment = equipment; self.primary = primary; self.secondary = secondary
         self.stepKg = stepKg; self.repLow = repLow; self.repHigh = repHigh; self.usesBodyweight = usesBodyweight
+    }
+
+    /// Trains more than one muscle, so it needs longer rests.
+    public var isCompound: Bool { primary.count + secondary.count > 1 }
+
+    public func isAvailable(with equipment: Set<Equipment>) -> Bool {
+        self.equipment == .bodyweight || equipment.contains(self.equipment)
     }
 
     public func share(of muscle: Muscle) -> Double {
@@ -169,6 +185,9 @@ public struct PlanState: Codable, Hashable, Sendable {
     public var phase: Phase
     public var targets: [Muscle: Int]
     public var changes: [Muscle: TargetChange]
+    /// Which training plan the days came from. Optional so that older logs still open.
+    var planID: UUID?
+    var planName: String?
 
     public init(days: [TrainingDay], nextDayIndex: Int = 0, weekStart: Date, week: Int = 1, phase: Phase = .build,
                 targets: [Muscle: Int] = [:], changes: [Muscle: TargetChange] = [:]) {
@@ -186,6 +205,12 @@ public struct Profile: Codable, Hashable, Sendable {
     public var priorities: [Muscle: Priority]
     /// Keeps workouts to a sensible length.
     public var maxSetsPerSession: Int
+    /// Nil means everything. Optional so that older logs still open.
+    var equipmentChoice: [Equipment]?
+    public var equipment: Set<Equipment> {
+        get { Set(equipmentChoice ?? Equipment.allCases).union([.bodyweight]) }
+        set { equipmentChoice = Equipment.allCases.filter(newValue.contains) }
+    }
     public init(level: ExperienceLevel = .intermediate, unit: WeightUnit = .kg, bodyweightKg: Double = 75,
                 priorities: [Muscle: Priority] = [:], maxSetsPerSession: Int = 26) {
         self.maxSetsPerSession = maxSetsPerSession
@@ -203,6 +228,8 @@ public struct AppData: Codable, Hashable, Sendable {
     public var active: WorkoutSession?
     /// Rest times the lifter picked, in seconds, by exercise. Optional so that older logs still open.
     var restChoices: [String: Int]?
+    /// Plans the lifter keeps but isn't following now. Optional so that older logs still open.
+    var savedPlans: [TrainingPlan]?
     public init(profile: Profile, plan: PlanState, sessions: [WorkoutSession] = [], active: WorkoutSession? = nil) {
         self.profile = profile; self.plan = plan; self.sessions = sessions; self.active = active
     }
