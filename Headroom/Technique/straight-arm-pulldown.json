@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Sweep your arms down"
+  },
+  {
+   "at": 1.0,
+   "text": "Hands at your thighs"
+  },
+  {
+   "at": 1.3,
+   "text": "Let it up slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Stretch your lats"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley to the top. Hold the bar at shoulder width and step back."
+  },
+  {
+   "title": "Stance",
+   "text": "Bend your knees a little and lean forward from your hips."
+  },
+  {
+   "title": "Arms",
+   "text": "Keep them almost straight the whole time."
+  },
+  {
+   "title": "Pull",
+   "text": "Sweep the bar down in an arc to your thighs."
+  },
+  {
+   "title": "Return",
+   "text": "Let your arms rise slowly until your lats are stretched."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bending your elbows",
+   "text": "Then your triceps take over. Keep them still."
+  },
+  {
+   "title": "Too much weight",
+   "text": "You should be able to hold the bottom for a moment."
+  },
+  {
+   "title": "Standing upright",
+   "text": "Lean forward so you get a stretch at the top."
+  },
+  {
+   "title": "Rocking your body",
+   "text": "Only your arms move."
+  },
+  {
+   "title": "Short reps",
+   "text": "Go all the way up."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Straight-arm pulldown, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/back-for-men/how-to-do-a-straight-arm-pulldown"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

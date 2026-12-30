@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower beside your chest"
+  },
+  {
+   "at": 2.0,
+   "text": "Feel the stretch"
+  },
+  {
+   "at": 2.2,
+   "text": "Press up"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms over your shoulders"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Sit with the dumbbells on your thighs, then lie back and bring them to your chest."
+  },
+  {
+   "title": "Shoulders",
+   "text": "Squeeze your shoulder blades together on the bench."
+  },
+  {
+   "title": "Lower",
+   "text": "Bring the dumbbells down beside your chest, elbows about 45 to 60° from your body."
+  },
+  {
+   "title": "Bottom",
+   "text": "Stop at a good stretch with your forearms upright."
+  },
+  {
+   "title": "Press",
+   "text": "Press up until your arms are straight over your shoulders."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Elbows straight out to the sides",
+   "text": "Tuck them in a little."
+  },
+  {
+   "title": "Forearms tipping inward",
+   "text": "Keep each dumbbell above its elbow."
+  },
+  {
+   "title": "Pushing the dumbbells together",
+   "text": "It adds nothing. Stop above your shoulders."
+  },
+  {
+   "title": "Shoulders rolling forward at the top",
+   "text": "Keep your shoulder blades on the bench."
+  },
+  {
+   "title": "Not going deep",
+   "text": "Dumbbells let you go a bit lower than a bar. Use that if it feels good."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Dumbbell press mistakes, Built With Science",
+   "url": "https://builtwithscience.com/fitness-tips/dumbbell-bench-press-mistakes/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

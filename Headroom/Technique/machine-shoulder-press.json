@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Press up"
+  },
+  {
+   "at": 1.0,
+   "text": "Arms almost straight"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Hands at shoulder height"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so the handles start at about shoulder height."
+  },
+  {
+   "title": "Posture",
+   "text": "Keep your upper back and head on the pad and tighten your belly."
+  },
+  {
+   "title": "Elbows",
+   "text": "Keep them under the handles, a bit in front of your body."
+  },
+  {
+   "title": "Press",
+   "text": "Press up until your arms are almost straight."
+  },
+  {
+   "title": "Lower",
+   "text": "Come down slowly to shoulder height."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Arching your lower back",
+   "text": "Go lighter and keep your ribs down."
+  },
+  {
+   "title": "Seat too low",
+   "text": "If you can't start comfortably, raise the seat."
+  },
+  {
+   "title": "Elbows straight out to the sides",
+   "text": "Bring them forward a little."
+  },
+  {
+   "title": "Short reps",
+   "text": "Come down to shoulder height each time."
+  },
+  {
+   "title": "Pushing your head forward",
+   "text": "Keep it on the pad."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Shoulder press machine guide, Fitness Volt",
+   "url": "https://fitnessvolt.com/shoulder-press-machine-guide/"
+  },
+  {
+   "title": "Overhead presses compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9354811"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Sit down between your feet"
+  },
+  {
+   "at": 2.0,
+   "text": "Thighs level or lower"
+  },
+  {
+   "at": 2.2,
+   "text": "Drive up"
+  },
+  {
+   "at": 3.2,
+   "text": "Stand tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hold",
+   "text": "Hold a dumbbell upright against your chest with both hands."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand about shoulder width with your toes turned out a little."
+  },
+  {
+   "title": "Down",
+   "text": "Sit down between your feet with your chest up."
+  },
+  {
+   "title": "Bottom",
+   "text": "Go to level thighs or lower. Your elbows come down inside your knees."
+  },
+  {
+   "title": "Up",
+   "text": "Push the floor away and stand tall."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Dumbbell drifting forward",
+   "text": "Keep it touching your chest."
+  },
+  {
+   "title": "Heels lifting",
+   "text": "Keep your whole foot on the floor."
+  },
+  {
+   "title": "Knees falling inward",
+   "text": "Push them out over your toes."
+  },
+  {
+   "title": "Rounding your back",
+   "text": "Keep your chest up and go lighter if you need to."
+  },
+  {
+   "title": "Too shallow",
+   "text": "Go deeper before you go heavier."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Goblet squat guide, Myprotein",
+   "url": "https://www.myprotein.com/thezone/training/dumbbell-goblet-squat-benefits-technique-common-mistakes"
+  },
+  {
+   "title": "Squat mistakes, BarBend",
+   "url": "https://barbend.com/back-squat-error-fix/"
+  }
+ ]
+}

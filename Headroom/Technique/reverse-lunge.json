@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Step back and lower"
+  },
+  {
+   "at": 2.0,
+   "text": "Back knee just above the floor"
+  },
+  {
+   "at": 2.2,
+   "text": "Push through your front foot"
+  },
+  {
+   "at": 3.2,
+   "text": "Stand tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Start",
+   "text": "Stand tall with your feet hip-width apart."
+  },
+  {
+   "title": "Step",
+   "text": "Step back with one foot and land on the ball of it."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down until both knees are bent about 90°."
+  },
+  {
+   "title": "Front foot",
+   "text": "Keep it flat and keep most of your weight on it."
+  },
+  {
+   "title": "Up",
+   "text": "Push through your front foot and bring your back foot forward."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Pushing off the back foot",
+   "text": "Let the front leg do the work."
+  },
+  {
+   "title": "Feet on one line",
+   "text": "Keep them hip-width apart."
+  },
+  {
+   "title": "Step too long",
+   "text": "Both knees should bend about 90°."
+  },
+  {
+   "title": "Knee falling inward",
+   "text": "Keep it over your toes."
+  },
+  {
+   "title": "Falling forward",
+   "text": "A small lean is fine. Keep your chest up."
+  }
+ ],
+ "note": "Do all reps on one leg, then switch.",
+ "sources": [
+  {
+   "title": "Lunge mistakes, Experience Life",
+   "url": "https://experiencelife.lifetime.life/article/watch-out-for-these-common-split-squat-and-lunge-errors/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

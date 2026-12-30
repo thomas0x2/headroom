@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Push with your toes"
+  },
+  {
+   "at": 1.0,
+   "text": "Pause"
+  },
+  {
+   "at": 1.3,
+   "text": "Return slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Deep stretch"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Sit in the leg press and put the balls of your feet on the lower edge of the plate."
+  },
+  {
+   "title": "Knees",
+   "text": "Keep them almost straight and still."
+  },
+  {
+   "title": "Safety",
+   "text": "Leave the safety stops on if the machine allows it."
+  },
+  {
+   "title": "Push",
+   "text": "Push the plate away with your toes as far as you can."
+  },
+  {
+   "title": "Return",
+   "text": "Let your toes come back slowly until your calves are stretched."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Feet slipping",
+   "text": "Use shoes with grip and put the whole ball of your foot on the plate."
+  },
+  {
+   "title": "Bending your knees",
+   "text": "Only your ankles move."
+  },
+  {
+   "title": "Bouncing",
+   "text": "Pause in the stretch."
+  },
+  {
+   "title": "Short reps",
+   "text": "Take weight off and move all the way."
+  },
+  {
+   "title": "Knees locked hard",
+   "text": "Keep a tiny bend."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Leg press calf raise, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
+  },
+  {
+   "title": "Standing and seated calf raise compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835"
+  },
+  {
+   "title": "Calf raises in the stretched range",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37015016/"
+  }
+ ]
+}

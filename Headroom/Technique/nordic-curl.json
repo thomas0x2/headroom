@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower as slowly as you can"
+  },
+  {
+   "at": 2.0,
+   "text": "Catch yourself with your hands"
+  },
+  {
+   "at": 2.2,
+   "text": "Push off and pull back"
+  },
+  {
+   "at": 3.2,
+   "text": "Upright"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Kneel on a pad and lock your ankles under something that can't move."
+  },
+  {
+   "title": "Body",
+   "text": "Make a straight line from your knees to your head."
+  },
+  {
+   "title": "Lower",
+   "text": "Lean forward as slowly as you can."
+  },
+  {
+   "title": "Catch",
+   "text": "When you can't hold it any more, catch yourself with your hands."
+  },
+  {
+   "title": "Return",
+   "text": "Push off the floor with your hands and pull yourself back up."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Bending at the hips",
+   "text": "Squeeze your glutes and keep them forward."
+  },
+  {
+   "title": "Falling right away",
+   "text": "Use a band around your chest, or only go part of the way."
+  },
+  {
+   "title": "Too many reps",
+   "text": "Start with 3 to 5. This makes you very sore."
+  },
+  {
+   "title": "Loose feet",
+   "text": "Check your anchor before the first rep."
+  },
+  {
+   "title": "Sore knees",
+   "text": "Kneel on something thick."
+  }
+ ],
+ "note": "Very hard at first. Start with a few reps and build up over weeks.",
+ "sources": [
+  {
+   "title": "Nordic curl guide, BarBend",
+   "url": "https://barbend.com/nordic-curl/"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

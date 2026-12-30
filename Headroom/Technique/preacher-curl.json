@@ -1,0 +1,79 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl up"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Arms almost straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so your armpits rest at the top of the pad."
+  },
+  {
+   "title": "Arms",
+   "text": "Press the backs of your upper arms into the pad."
+  },
+  {
+   "title": "Curl",
+   "text": "Bring the bar up toward your shoulders."
+  },
+  {
+   "title": "Top",
+   "text": "Stop before the weight feels light."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly until your arms are almost straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Dropping into the bottom",
+   "text": "That is hard on the elbow. Slow down most there."
+  },
+  {
+   "title": "Elbows lifting off the pad",
+   "text": "Go lighter."
+  },
+  {
+   "title": "Stopping halfway down",
+   "text": "The lower half matters most."
+  },
+  {
+   "title": "Swinging your body",
+   "text": "Stay still behind the pad."
+  },
+  {
+   "title": "Snapping your elbows straight",
+   "text": "Keep a tiny bend at the bottom."
+  }
+ ],
+ "note": "A curl with the arms in front and one with the arms behind the body grew the biceps about the same in a 10-week study.",
+ "sources": [
+  {
+   "title": "Preacher curl guide, Athlean-X",
+   "url": "https://learn.athleanx.com/articles/how-to-do-preacher-curls"
+  },
+  {
+   "title": "Curl range of motion and biceps growth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9960616"
+  },
+  {
+   "title": "Preacher and behind-the-body cable curls compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11906226/"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Drive your elbows back"
+  },
+  {
+   "at": 1.0,
+   "text": "Shoulder blades together"
+  },
+  {
+   "at": 1.3,
+   "text": "Let it go slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Reach forward"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so the handles are around the height of your lower chest."
+  },
+  {
+   "title": "Posture",
+   "text": "Sit tall with your chest on the pad."
+  },
+  {
+   "title": "Pull",
+   "text": "Drive your elbows back beside your body."
+  },
+  {
+   "title": "Finish",
+   "text": "Squeeze your shoulder blades together."
+  },
+  {
+   "title": "Return",
+   "text": "Let your arms get long and your shoulder blades slide forward."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Chest leaving the pad",
+   "text": "Go lighter and stay on it."
+  },
+  {
+   "title": "Pulling with your arms only",
+   "text": "Think of your elbows, not your hands."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Keep your shoulders down."
+  },
+  {
+   "title": "Short reps",
+   "text": "Start with long arms."
+  },
+  {
+   "title": "Jerking",
+   "text": "Start each rep smoothly."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Seated machine row, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/seated-machine-row-close-grip"
+  },
+  {
+   "title": "Rowing guide, Stronger By Science",
+   "url": "https://www.strongerbyscience.com/rowing/"
+  }
+ ]
+}

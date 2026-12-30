@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl your heels down and back"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Return slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Knees almost straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Move the back pad so your knees line up with the machine's turning point."
+  },
+  {
+   "title": "Pads",
+   "text": "Put the lower roller behind your ankles and press the thigh pad down firmly."
+  },
+  {
+   "title": "Curl",
+   "text": "Pull your heels down and back as far as you can."
+  },
+  {
+   "title": "Hold",
+   "text": "Squeeze for a moment."
+  },
+  {
+   "title": "Return",
+   "text": "Let your legs come up slowly until your knees are almost straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Thigh pad too loose",
+   "text": "Your legs lift. Press it down before you start."
+  },
+  {
+   "title": "Not going back all the way",
+   "text": "The stretch with straight knees is the best part."
+  },
+  {
+   "title": "Letting the weight snap back",
+   "text": "Take about two seconds."
+  },
+  {
+   "title": "Leaning back or lifting your hips",
+   "text": "Hold the handles and sit still."
+  },
+  {
+   "title": "Too heavy",
+   "text": "You should curl past 90°."
+  }
+ ],
+ "note": "In a 12-week study the seated version grew the hamstrings more than the lying one (14% against 9%).",
+ "sources": [
+  {
+   "title": "Seated and lying leg curl compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179"
+  },
+  {
+   "title": "Seated leg curl, NASM",
+   "url": "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl"
+  }
+ ]
+}

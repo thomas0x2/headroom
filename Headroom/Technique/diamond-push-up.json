@@ -1,0 +1,74 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Lower with elbows close"
+  },
+  {
+   "at": 2.0,
+   "text": "Chest over your hands"
+  },
+  {
+   "at": 2.2,
+   "text": "Push the floor away"
+  },
+  {
+   "at": 3.2,
+   "text": "Arms straight"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Hands",
+   "text": "Put your hands under your chest so thumbs and index fingers touch."
+  },
+  {
+   "title": "Body",
+   "text": "Make a straight line from head to heels."
+  },
+  {
+   "title": "Lower",
+   "text": "Bend your elbows and keep them close to your sides."
+  },
+  {
+   "title": "Bottom",
+   "text": "Bring your chest down to your hands."
+  },
+  {
+   "title": "Push",
+   "text": "Push up until your arms are straight."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Hips sagging or rising",
+   "text": "Squeeze your glutes and belly."
+  },
+  {
+   "title": "Elbows flaring out",
+   "text": "Point them back toward your feet."
+  },
+  {
+   "title": "Hands under your face",
+   "text": "Move them under your chest."
+  },
+  {
+   "title": "Half reps",
+   "text": "Go down to your hands. Do it on your knees or on a bench if it is too hard."
+  },
+  {
+   "title": "Sore wrists",
+   "text": "Move your hands a little apart."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Diamond push-up guide, PowerliftingTechnique",
+   "url": "https://powerliftingtechnique.com/diamond-push-up/"
+  },
+  {
+   "title": "Push-up variants compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4732391"
+  }
+ ]
+}

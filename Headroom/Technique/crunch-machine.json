@@ -1,0 +1,78 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Curl your ribs to your hips"
+  },
+  {
+   "at": 1.0,
+   "text": "Squeeze"
+  },
+  {
+   "at": 1.3,
+   "text": "Return slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Sit tall"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the seat so the turning point is level with your waist."
+  },
+  {
+   "title": "Hold",
+   "text": "Hold the handles lightly and put your feet flat."
+  },
+  {
+   "title": "Curl",
+   "text": "Round your back and bring your ribs toward your hips."
+  },
+  {
+   "title": "Squeeze",
+   "text": "Pause for a moment."
+  },
+  {
+   "title": "Return",
+   "text": "Uncurl slowly until you sit tall."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Pulling with your arms",
+   "text": "Let your belly do the work."
+  },
+  {
+   "title": "Bending with a flat back",
+   "text": "Round your back on purpose."
+  },
+  {
+   "title": "Letting the weight touch down",
+   "text": "Keep some tension at the top."
+  },
+  {
+   "title": "Too heavy",
+   "text": "If you feel your hips more than your belly, go lighter."
+  },
+  {
+   "title": "Rushing",
+   "text": "Take about two seconds back."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ab crunch machine, Fitbod",
+   "url": "https://fitbod.me/exercises/ab-crunch-machine"
+  },
+  {
+   "title": "Cable crunch, Coach",
+   "url": "https://coachweb.com/fitness/abs-exercises/cable-crunch"
+  },
+  {
+   "title": "Technique for muscle growth, review (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10801605/"
+  }
+ ]
+}

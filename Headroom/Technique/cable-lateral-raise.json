@@ -1,0 +1,75 @@
+{
+ "cues": [
+  {
+   "at": 0,
+   "text": "Raise out to the side"
+  },
+  {
+   "at": 1.0,
+   "text": "Arm at shoulder height"
+  },
+  {
+   "at": 1.3,
+   "text": "Lower slowly"
+  },
+  {
+   "at": 3.3,
+   "text": "Across your body"
+  }
+ ],
+ "steps": [
+  {
+   "title": "Set up",
+   "text": "Set the pulley low and hold the handle with the hand that is further away."
+  },
+  {
+   "title": "Stance",
+   "text": "Stand sideways to the cable and hold on to the machine."
+  },
+  {
+   "title": "Raise",
+   "text": "Lift your arm out to the side and slightly forward."
+  },
+  {
+   "title": "Top",
+   "text": "Stop at shoulder height."
+  },
+  {
+   "title": "Lower",
+   "text": "Go down slowly and let your hand cross in front of your body."
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Leaning away to move the weight",
+   "text": "A small, steady lean is fine. Swinging is not."
+  },
+  {
+   "title": "Shrugging",
+   "text": "Reach out, not up."
+  },
+  {
+   "title": "Going too heavy",
+   "text": "You should be able to stop at any point."
+  },
+  {
+   "title": "Bending your elbow a lot",
+   "text": "Keep a small, steady bend."
+  },
+  {
+   "title": "Dropping your arm",
+   "text": "Take about two seconds."
+  }
+ ],
+ "note": "Cables and dumbbells grew the side of the shoulder equally in an 8-week study. Pick the one you like. Do both arms.",
+ "sources": [
+  {
+   "title": "Cable and dumbbell lateral raises compared",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277279/"
+  },
+  {
+   "title": "Lateral raise mistakes, BoxLife",
+   "url": "https://boxlifemagazine.com/common-lateral-raise-mistakes-and-fixes/"
+  }
+ ]
+}
